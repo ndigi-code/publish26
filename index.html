@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick DiGiorgio · Published</title>
+<meta name="description" content="Projects, experiments, tools and notes from Nick DiGiorgio.">
+<meta property="og:title" content="Nick DiGiorgio · Published">
+<meta property="og:description" content="Projects, experiments, tools and notes from Nick DiGiorgio.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>Nick&nbsp;DiGiorgio&nbsp;/&nbsp;Published</a>
+  <span class="meta" id="count"></span>
+</div></header>
+
+<main class="wrap">
+  <section class="mast">
+    <div class="kicker">Nick DiGiorgio · Maker · Educator</div>
+    <h1>Notes from <em>the</em> bench.</h1>
+    <p>Projects, experiments, tools and half-finished ideas, published as they happen.</p>
+  </section>
+
+  <div class="controls" role="search">
+    <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search">
+    <div id="tags" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+
+  <ul class="board" id="list"></ul>
+</main>
+
+<footer class="wrap foot">Nick DiGiorgio · Maker, educator, Fab Foundation</footer>
+
+<script src="/items.js"></script>
+<script>
+(function () {
+  var items = (window.PUBLISHED || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var list = document.getElementById('list');
+  var q = document.getElementById('q');
+  var tagBox = document.getElementById('tags');
+  var active = 'all';
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
+
+  var tags = ['all'];
+  items.forEach(function (i) { if (i.tag && tags.indexOf(i.tag) < 0) tags.push(i.tag); });
+  tags.forEach(function (t) {
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = t;
+    b.setAttribute('aria-pressed', t === active);
+    b.onclick = function () { active = t; [].forEach.call(tagBox.children, function (c) { c.setAttribute('aria-pressed', c.textContent === t); }); render(); };
+    tagBox.appendChild(b);
+  });
+  if (tags.length < 3) tagBox.style.display = 'none';
+
+  function render() {
+    var term = q.value.trim().toLowerCase();
+    var shown = items.filter(function (i) {
+      if (active !== 'all' && i.tag !== active) return false;
+      return !term || (i.title + ' ' + i.summary).toLowerCase().indexOf(term) > -1;
+    });
+    list.innerHTML = shown.map(function (i) {
+      return '<li><a href="/' + esc(i.slug) + '/">' +
+        '<span class="d">' + esc(fmt(i.date)) + '</span>' +
+        '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
+        '<span class="tag">' + esc(i.tag) + '</span></a></li>';
+    }).join('') || '<li class="empty">Nothing matches that yet.</li>';
+    document.getElementById('count').textContent = items.length + (items.length === 1 ? ' item' : ' items');
+  }
+  q.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

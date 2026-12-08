@@ -1,0 +1,29 @@
+# Plain static site: no build step. Netlify serves the repo as-is.
+[build]
+  publish = "."
+  command = ""
+
+# Keep the template folder and repo notes off the public site.
+[[redirects]]
+  from = "/_template/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/PUBLISHING.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
