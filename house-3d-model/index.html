@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 3D model of our house · Nick DiGiorgio</title>
+<meta name="description" content="Our house rebuilt from old floor plans, photos and aerial views: lift off the roof, walk the floors and move the sun.">
+<meta property="og:title" content="A 3D model of our house">
+<meta property="og:description" content="Our house rebuilt from old floor plans, photos and aerial views: lift off the roof, walk the floors and move the sun.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ndigi-publish26.netlify.app/house-3d-model/">
+<meta property="og:image" content="https://ndigi-publish26.netlify.app/house-3d-model/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>Nick&nbsp;DiGiorgio&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">Model</div>
+    <h1>A 3D model of our house</h1>
+    <p class="dek">Our house rebuilt from old floor plans, photos and aerial views: lift off the roof, walk the floors and move the sun.</p>
+    <div class="byline">December 8, 2026 · Nick DiGiorgio</div>
+
+    <style>
+#app{color-scheme:light;--bg:#f4f1e8;--board:#ffffff;--ink:#1a1a1a;--mute:#5f5e5a;--wall:#fbfbf8;--line:#1a1a1a;--panel:rgba(255,255,255,.93);--edge:#1a1a1a33;--acc:#1f7a6a}
+@media (prefers-color-scheme:dark){#app{color-scheme:dark;--bg:#10151d;--board:#262521;--ink:#ecebe6;--mute:#a3a29c;--wall:#d9d7cf;--line:#0b0b0a;--panel:rgba(30,30,28,.93);--edge:#ffffff2a}}
+*{box-sizing:border-box;min-width:0}
+#app{position:relative;height:min(80vh,780px);min-height:540px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+#stage{position:absolute;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mlab{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;border:1px solid var(--ink);background:var(--board);color:var(--ink);font:13px/1.15 var(--mono);letter-spacing:.06em;padding:4px 8px;white-space:nowrap;text-align:center;border-radius:2px;will-change:transform}
+.mlab small{display:block;font-size:12px;color:var(--mute);letter-spacing:.03em}
+.mlab:hover,.mlab[aria-pressed=true]{background:var(--acc);color:#fff}
+.mlab[aria-pressed=true] small,.mlab:hover small{color:#fff}
+.mbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--edge);padding:10px 14px;border-radius:6px;backdrop-filter:blur(8px);width:max-content;max-width:calc(100% - 32px)}
+.seg{display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.seg button{font:14px var(--mono);letter-spacing:.06em;background:transparent;color:var(--ink);border:0;padding:0 12px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--board)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{font:14px var(--sans);background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:20px;padding:0 13px;min-height:36px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.mchip::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.mchip[aria-pressed=true]{background:var(--ink);color:var(--board)}
+.mchip[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rng{display:flex;align-items:center;gap:8px;font-size:14px}
+.rng[aria-disabled=true]{opacity:.4}
+.rng output{font:14px var(--mono);min-width:3.4em;white-space:nowrap}
+input[type=range]{width:100px;accent-color:var(--ink);height:36px}
+.err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+@media(max-width:700px){.mbar{gap:6px 10px;padding:8px}.seg button{padding:0 9px}.mchip{padding:0 10px}input[type=range]{width:76px}}
+.wide{width:min(1048px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:28px 0 8px}
+.wide figcaption{max-width:var(--measure);margin:10px auto 0}
+.mlab small{font-size:11px}
+@media(max-width:700px){#app{height:auto;min-height:0}#stage{position:relative;height:min(64vh,520px)}.mbar{position:static;transform:none;width:auto;max-width:none;border:0;border-top:1px solid var(--edge);border-radius:0;backdrop-filter:none}}
+
+</style>
+
+<p>This is our house, rebuilt as a model you can pick up and turn around. It started as a messy scan of the original floor plans with heating notes penciled in, and over a couple of days of back-and-forth with Claude it became the whole place: both floors, the mansard roof, the curved stair, the patio and the pool.</p>
+
+<figure class="wide">
+<div id="app">
+  <div id="stage"></div>
+  <div id="labels"></div>
+  <div class="mbar">
+    <div class="seg" role="group" aria-label="View">
+      <button id="v3d" aria-pressed="true">3D</button><button id="vfront" aria-pressed="false">Front</button><button id="vback" aria-pressed="false">Back</button><button id="vplan" aria-pressed="false">Plan</button>
+    </div>
+    <div class="seg" role="group" aria-label="Style">
+      <button id="sColor" aria-pressed="true">Color</button><button id="sModel" aria-pressed="false">Model</button>
+    </div>
+    <div class="chips">
+      <button class="mchip" id="cRoof" aria-pressed="true">Roof</button>
+      <button class="mchip" id="c2nd" aria-pressed="true">2nd floor</button>
+      <button class="mchip" id="cSite" aria-pressed="true">Patio &amp; site</button>
+      <button class="mchip" id="cFurn" aria-pressed="true">Furniture</button>
+      <button class="mchip" id="cLab" aria-pressed="true">Labels</button>
+    </div>
+    <label class="rng" for="tod">Sun <input type="range" id="tod" min="5" max="20" step="0.25" value="15"><output id="todv">3:00 pm</output></label>
+    <div class="seg" role="group" aria-label="Season"><button id="mJun" aria-pressed="false">Jun</button><button id="mMar" aria-pressed="true">Mar</button><button id="mDec" aria-pressed="false">Dec</button></div>
+    <label class="rng" for="shade">Shadow <input type="range" id="shade" min="0" max="1" step="0.05" value="0.7"><output id="shadev">70%</output></label>
+    <label class="rng" id="rngWrap" for="wh">Walls <input type="range" id="wh" min="1" max="8" step="0.5" value="8"><output id="whv">8'-0"</output></label>
+  </div>
+</div>
+<figcaption>Drag to orbit, scroll or pinch to zoom, right-drag or two fingers to pan. Click the roof to lift it off, then click again for the second floor. Tap a room's label to fly to it.</figcaption>
+</figure>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(!window.THREE||!THREE.OrbitControls){$('#app').insertAdjacentHTML('beforeend','<div class="err">The 3D viewer could not load. Check your connection and reload.</div>');}
+else{
+// ================= geometry (plan units: 10 = 1 ft; x right, z down as on the plan sheets; front of house is +z) =================
+const D=Math.PI/180,H=80,L2=90,T=6,t=4,CX=520,CZ=300;
+const FR={g:[0,0,0],k:[242,280,-20],w:[638,200,20]};
+const P=(f,u,v)=>{const[ox,oy,a]=FR[f],c=Math.cos(a*D),s=Math.sin(a*D);return[ox+u*c-v*s,oy+u*s+v*c];};
+// kinds: w window, t tall window, h high band window, m small window, l full sidelight, s slider, d door, o opening, g garage door, x bay opening
+const WALLS1=[
+ ['g',57,280,242,280,T,[['d',23,51],['w',83,123],['m',143,158]]],
+ ['g',242,280,317,523,T,[['d',21,47]]],
+ ['g',317,523,317,643,T],
+ ['g',317,643,57,643,T,[['h',57,87],['h',177,207]]],
+ ['g',57,643,57,280,T,[['g',18,108],['g',133,223]]],
+ ['g',57,400,279,400,t,[['d',169,195]]],
+ ['k',0,0,253,0,T,[['w',30,94],['s',158,219]]],
+ ['g',317,523,480,461,T,[['x',70,144]]],
+ ['k',-6,125,207.6,125,t,[['o',67.5,127.5],['o',176.7,205.6]]],
+ ['k',28,125,28,250,t,[['d',25,47]]],
+ ['g',480,100,638,100,T,[['x',49,109]]],
+ ['g',480,100,480,510,T,[['o',110,208],['o',230,275]]],
+ ['g',638,100,638,510,T,[['w',20,80],['o',360,400]]],
+ ['g',480,510,638,510,T,[['l',37,61],['d',64,94],['l',97,121]]],
+ ['g',515,385,515,505,t,[['d',10,38]]],
+ ['g',483,385,515,385,t],['g',483,445,515,445,t],
+ ['w',0,0,460,0,T,[['s',35,90],['s',160,215],['w',255,285],['w',365,430]]],
+ ['w',460,0,460,280,T,[['w',30,110],['w',175,250]]],
+ ['w',102,280,460,280,T,[['t',31,110],['t',182,279]]],
+ ['w',240,0,240,65,t],['w',300,0,300,65,t],
+ ['w',240,65,300,65,t,[['d',10,32]]],['w',300,65,330,65,t,[['d',4,26]]],
+ ['w',330,0,330,145,t,[['d',75,99]]],
+ ['w',240,115,330,115,t,[['d',8,38],['d',52,82]]],
+ ['w',285,115,285,145,t],['w',240,145,460,145,t],
+ ['w',240,115,240,280,t,[['o',60,130]]]
+];
+// dormer positions measured from the photos (u along the bedroom wing, x on the center block)
+const DORM_BACK=[82,164,328,422],DORM_FRONT=[165,250,336,426];
+// second floor: walls on the first floor wall lines, inside the mansard; windows sit in deep recesses
+const WALLS2=[
+ ['w',0,0,460,0,5,DORM_BACK.map(u=>['w',u-12,u+12])],
+ ['w',460,0,460,280,5,[['w',168,192]]],
+ ['w',460,280,102,280,5,DORM_FRONT.map(u=>['w',460-u-12,460-u+12])],
+ ['g',480,100,638,100,5,[['w',59,99]]],
+ ['g',480,100,480,510,5],
+ ['g',638,100,638,200,5],
+ ['g',638,200,638,510,t,[['o',100,140]]],
+ ['w',210,0,210,140,t,[['d',100,122]]],
+ ['w',300,0,300,280,t,[['d',148,174]]],
+ ['w',210,80,300,80,t],
+ ['w',50,140,300,140,t,[['d',68,94],['d',178,200]]],
+ ['w',65,180,250,180,t,[['d',85,111]]],
+ ['w',340,0,340,75,t],
+ ['w',300,75,460,75,t,[['d',5,27],['s',72,142]]],
+ ['w',105,180,105,280,t],
+ ['w',250,180,250,280,t,[['d',10,40],['d',60,90]]],
+ ['w',250,230,300,230,t]
+];
+const ROOMS1=[
+ {n:'Garage',d:"26'-0\" wide",m:'conc',f:'g',p:[[57,400],[279,400],[317,523],[317,643],[57,643]],at:[190,525]},
+ {n:'Utility rm.',d:"18'-6\" × 12'-0\"",m:'vinyl',f:'g',p:[[57,280],[242,280],[279,400],[57,400]],at:[160,335]},
+ {n:'Kitchen',d:'island + pantry wall',m:'wood',f:'k',p:[[0,0],[253,0],[207.6,125],[-6.2,125]],at:[150,60]},
+ {n:'Dining rm.',d:"14'-0\" × 12'-0\"",m:'wood',f:'k',p:[[-6.2,125],[207.6,125],[161.7,251.5],[-12.6,254]],at:[120,212]},
+ {n:'Living rm.',d:"20'-0\" × 15'-0\"",m:'wood',f:'g',p:[[480,100],[638,100],[638,310],[480,310]],at:[559,170]},
+ {n:'Foyer',d:'curved stair',m:'stone',f:'g',p:[[480,310],[638,310],[638,510],[480,510]],at:[530,470]},
+ {n:'Family rm.',d:'3 steps down',m:'wood',f:'w',p:[[0,0],[240,0],[240,280],[102,280]],at:[130,190]},
+ {n:'Bath',d:'shower',m:'tile',f:'w',p:[[240,0],[330,0],[330,145],[240,145]],at:[272,90]},
+ {n:'Bed rm.',d:"13'-0\" × 11'-4\"",m:'carpet',f:'w',p:[[330,0],[460,0],[460,145],[330,145]],at:[395,72]},
+ {n:'Game room',d:"23'-0\" × 13'-4\"",m:'carpet2',f:'w',p:[[240,145],[460,145],[460,280],[240,280]],at:[350,255]}
+];
+const ROOMS2=[
+ {n:'Bedroom',d:"15'-6\" × 13'-0\"",f:'w',at:[100,70]},
+ {n:'Bath #2',d:'shower',f:'w',at:[255,40]},
+ {n:'Bath',d:'',f:'w',at:[255,110]},
+ {n:'Hall',d:'',f:'w',at:[175,160]},
+ {n:'Bedroom',d:"11'-6\" × 10'-0\"",f:'w',at:[175,232]},
+ {n:'Bedroom',d:"15'-0\" × 21'-0\"",f:'w',at:[380,180]},
+ {n:'Porch',d:'roofed over now',f:'w',at:[400,36]},
+ {n:'Storage',d:'over living rm.',f:'g',at:[540,200]},
+ {n:'Balcony',d:'top of stair',f:'g',at:[530,322]},
+ {n:'Upper foyer',d:'open to below',f:'g',at:[540,440]}
+];
+// boxes [frame,u,v,w,d,y0,h,mat]
+const FIX=[
+ ['k',8,3,127,24,0,35,'cab'],['k',8,3,127,25,35,2,'granite'],['k',135,3,20,24,0,84,'cab'],
+ ['k',2,27,24,73,0,35,'cab'],['k',2,27,25,73,35,2,'granite'],
+ ['k',6,96,48,25,0,84,'cab'],['k',126,96,22,25,0,70,'app'],['k',148,96,22,25,0,84,'cab'],
+ ['k',62,48,66,28,0,35,'isl'],['k',58,45,74,34,35,2,'granite'],
+ ['g',61,284,55,15,0,36,'ctr'],['g',132,284,36,15,0,36,'app'],['g',180,284,22,15,0,36,'ctr'],['g',62,380,82,17,0,70,'ctr'],['g',160,374,44,23,0,50,'app'],
+ ['w',96,-22,58,22,0,80,'brick'],['w',98,3,54,6,0,80,'brick'],['w',90,9,70,14,0,12,'brick'],['w',112,8.5,26,1.5,12,24,'poche'],['w',100,9,50,7,46,3,'wood2'],['w',244,4,26,40,0,3,'tile'],['w',281,4,14,6,0,26,'app']
+];
+const FURN=[
+ ['g',519,236,80,22,0,16,'fab'],['g',519,256,80,8,0,30,'fab'],['g',534,196,50,22,0,15,'wood2'],['g',500,130,22,22,0,16,'fab'],['g',596,130,22,22,0,16,'fab'],
+ ['k',97,172,50,30,0,29,'wood2'],['k',101,160,14,10,0,17,'fab'],['k',129,160,14,10,0,17,'fab'],['k',101,204,14,10,0,17,'fab'],['k',129,204,14,10,0,17,'fab'],
+ ['w',80,66,90,24,0,16,'fab'],['w',80,90,90,8,0,30,'fab'],['w',100,40,50,18,0,15,'wood2'],
+ ['w',305,190,90,46,0,26,'wood2'],['w',309,194,82,38,26,4,'felt']
+];
+
+// ================= three setup =================
+const host=$('#stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(R.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xefeee9,4200,9500);
+const cam=new THREE.PerspectiveCamera(32,1,10,16000);
+const ctl=new THREE.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.dampingFactor=.09;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=60;ctl.maxDistance=7000;
+const root=new THREE.Group();root.position.set(-CX,0,-CZ);scene.add(root);
+const hemi=new THREE.HemisphereLight(0xffffff,0xc9c3b5,.6);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-700,1300,700);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-1500,right:1500,top:1300,bottom:-1300,near:100,far:4200});
+sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0006;scene.add(sun);
+
+const std=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.92},o));
+const DS=THREE.DoubleSide;
+const M={wall:std(0xfbfbf8),ext:std(0x8e9884),poche:std(0x1a1a1a),roof:std(0x4a4e56,{side:DS}),soffit:std(0xf4f3ef,{side:DS}),
+ siding:std(0x8e9884,{side:DS}),trim:std(0xffffff),gd:std(0xf1efe9),copper:std(0x8a5a3c,{side:DS,roughness:.6}),
+ glass:new THREE.MeshStandardMaterial({color:0x7fa9bd,transparent:true,opacity:.42,roughness:.1,depthWrite:false,side:DS}),
+ ctr:std(0xe2ddd2),cab:std(0xf2f1ee),isl:std(0x3f6b6b),granite:std(0x26282a),app:std(0xcfd2d4),brick:std(0x9b4e3a),tile:std(0xe7e4dc),stone:std(0xd5d0c4),
+ fab:std(0x9a9284),wood2:std(0x86664a),felt:std(0x2f6b4f),stair:std(0x2e3036),
+ lawn:std(0x6f8f4f),patio:std(0xc4b59c),block:std(0xa98f74),deck:std(0xdcd6ca),asph:std(0x3f4245),mulch:std(0x2f2a27),water:std(0x4ea3b5,{roughness:.2}),walk:std(0xb9ab95),edge:std(0x8f4a3c),
+ rock:std(0x8d8a83,{flatShading:true}),timber:std(0x9a7a58),metal:std(0x6c7075,{side:DS}),slab:std(0xd9d4c8),carpet:std(0xc9c1b3),found:std(0xb9b5ad),lawn2:std(0x6f8f4f),pot:std(0x2f5b55,{roughness:.4}),rust:std(0x6b3b24)};
+const FLOOR={conc:0xc9c6be,vinyl:0xdcd7ca,tile:0xe9e6de,wood:0xcfae84,stone:0xd8d3c7,carpet:0xbdb5a7,carpet2:0xb0a998};
+const line=new THREE.LineBasicMaterial({color:0x1a1a1a,transparent:true,opacity:.45});
+const trimLine=new THREE.LineBasicMaterial({color:0xffffff});
+const mat=k=>typeof k==='string'?M[k]:k;
+
+const addBox=(g,cx,cz,w,d,y0,h,rot,m,edges=line)=>{
+ const geo=new THREE.BoxGeometry(w,h,d),me=new THREE.Mesh(geo,m);
+ me.position.set(cx,y0+h/2,cz);me.rotation.y=rot;me.castShadow=me.receiveShadow=true;g.add(me);
+ if(edges)me.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),edges));
+ return me;};
+const boxIn=(g,[f,u,v,w,d,y0,h,m],edges)=>{const[cx,cz]=P(f,u+w/2,v+d/2);return addBox(g,cx,cz,w,d,y0,h,-FR[f][2]*D,mat(m),edges);};
+const clear=g=>g.children.slice().forEach(m=>{g.remove(m);m.traverse(o=>o.geometry&&o.geometry.dispose());});
+const mesh=(g,arr,m,edges)=>{if(!arr.length)return;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));geo.computeVertexNormals();
+ const me=new THREE.Mesh(geo,m);me.castShadow=me.receiveShadow=true;g.add(me);if(edges)me.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,15),line));return me;};
+
+// ================= walls =================
+const OPS={1:{d:[[68,80]],w:[[0,30],[68,80]],t:[[0,20],[72,80]],h:[[0,44],[70,80]],m:[[0,40],[66,80]],l:[[68,80]],s:[[68,80]],o:[[72,80]],g:[[72,80]],x:[[68,80]],c:[[0,10],[72,80]],v:[[0,20],[74,80]]},
+ 2:{w:[[0,30]],d:[[68,75]],s:[[68,75]],o:[[70,75]]}};
+const GL={1:{w:[30,68],t:[20,72],h:[44,70],m:[40,66],l:[0,68],s:[0,68],c:[10,72],v:[20,74]},2:{w:[30,75],s:[0,68]}};
+const TOP={1:80,2:75};
+function wall(list,A,B,th,ops=[],lv=1){
+ const L=Math.hypot(B[0]-A[0],B[1]-A[1]);let c=0;const top=TOP[lv];
+ const add=(s,e,y0,y1,k,tt=th)=>list.push({A,B,L,s,e,y0,y1,t:tt,k});
+ [...ops].sort((a,b)=>a[1]-b[1]).forEach(([k,s,e])=>{
+  if(s>c)add(c,s,0,top,'w');
+  OPS[lv][k].forEach(([y0,y1])=>add(s,e,y0,y1,'w'));
+  if(GL[lv][k])add(s,e,GL[lv][k][0],GL[lv][k][1],'glass',1.2);
+  if(k==='g')add(s,e,0,72,'gd',2);
+  c=e;});
+ if(c<L)add(c,L,0,top,'w');}
+const pc1=[],pc2=[],pc1w=[],pc2w=[],bays=[],bricks=[],bricksW=[];
+function bay(A,B,s,e,dep,sg,kind){
+ const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uz=(B[1]-A[1])/L,nx=sg*uz,nz=-sg*ux;
+ const at=(d,o)=>[A[0]+ux*d+nx*o,A[1]+uz*d+nz*o],k=(e-s)*.22;
+ const pts=[at(s,0),at(s+k,dep),at(e-k,dep),at(e,0)];
+ for(let i=0;i<3;i++){const a=pts[i],b=pts[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);wall(pc1,a,b,t,[[kind,3,l-3]]);}
+ bays.push(pts);}
+WALLS1.forEach(([f,u1,v1,u2,v2,th,ops])=>wall(f==='w'?pc1w:pc1,P(f,u1,v1),P(f,u2,v2),th,ops,1));
+WALLS2.forEach(([f,u1,v1,u2,v2,th,ops])=>wall(f==='w'?pc2w:pc2,P(f,u1,v1),P(f,u2,v2),th,ops,2));
+bay([480,100],[638,100],49,109,18,1,'c');
+bay([317,523],[480,461],70,144,14,-1,'v');
+// brick facings from the front photos [A,B,s0,s1,y0,y1,outward sign]
+bricks.push([[480,510],[638,510],0,26,0,80,-1],[[480,510],[638,510],132,158,0,80,-1],
+ [[317,523],[480,461],0,70,0,80,-1],[[317,523],[480,461],144,174.4,0,80,-1],
+ [[317,643],[57,643],0,260,0,44,1],[[317,523],[317,643],0,120,0,80,1]);
+bricksW.push([P('w',102,280),P('w',460,280),0,358,0,38,-1]);
+
+function buildWalls(g,list,base,cap,withBrick){
+ clear(g);
+ for(const p of list){
+  if(p.y0>=cap)continue;
+  const y1=Math.min(p.y1,cap),ext=p.k==='w'?p.t/2:0;
+  const s=p.s===0?-ext:p.s,e=Math.abs(p.e-p.L)<.01?p.e+ext:p.e;
+  const ux=(p.B[0]-p.A[0])/p.L,uz=(p.B[1]-p.A[1])/p.L,mid=(s+e)/2;
+  const side=p.t>=5?M.ext:M.wall;
+  const m=p.k==='w'?[side,side,M.poche,side,side,side]:M[p.k];
+  const me=addBox(g,p.A[0]+ux*mid,p.A[1]+uz*mid,e-s,p.t,base+p.y0,y1-p.y0,-Math.atan2(uz,ux),m,p.k==='glass'?trimLine:line);
+  if(p.k==='glass')me.castShadow=false;}
+ if(withBrick)withBrick.forEach(([A,B,s0,s1,y0,y1,sg])=>{if(y0>=cap)return;const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uz=(B[1]-A[1])/L,o=T/2+1.6,m=(s0+s1)/2;
+  addBox(g,A[0]+ux*m+sg*uz*o,A[1]+uz*m-sg*ux*o,s1-s0,3,y0,Math.min(y1,cap)-y0,-Math.atan2(uz,ux),M.brick);});}
+
+// ================= roofs =================
+const clip=(Pg,f)=>{const o=[];for(let i=0;i<Pg.length;i++){const a=Pg[i],b=Pg[(i+1)%Pg.length],fa=f(a),fb=f(b);if(fa<=0)o.push(a);if((fa<0&&fb>0)||(fa>0&&fb<0)){const k=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]);}}return o;};
+// mansard: small kick at the gutter, steep face to the wall line (d=24), then a low top
+const mansard=d=>d<6?86+d*4/6:d<24?90+(d-6)*82/18:172+.32*(d-24);
+// kitchen and garage: steep shingle skirt, then a low hip
+const skirt=d=>d<10?78+1.8*d:96+.42*(d-10);
+const hip=(e,sl)=>d=>e+sl*d;
+// convex footprint -> roof: each eave edge owns the region where it is nearest; open edges get a vertical end wall;
+// dormers are recesses cut into the steep face with the window set back at the wall line and a copper sill below
+function roof(g,pts,offs,prof,brk,o={}){
+ const n=pts.length;let A=0;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1];}const sg=A>0?1:-1;
+ const Ls=pts.map((a,i)=>{const b=pts[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),tx=(b[0]-a[0])/l,tz=(b[1]-a[1])/l,nx=-sg*tz,nz=sg*tx;return{nx,nz,tx,tz,c:nx*a[0]+nz*a[1]-offs[i]};});
+ const dist=(i,p)=>Ls[i].nx*p[0]+Ls[i].nz*p[1]-Ls[i].c;
+ const sAt=(i,p)=>Ls[i].tx*(p[0]-pts[i][0])+Ls[i].tz*(p[1]-pts[i][1]);
+ const poly=Ls.map((l2,i)=>{const l1=Ls[(i+n-1)%n],det=l1.nx*l2.nz-l1.nz*l2.nx;return[(l1.c*l2.nz-l1.nz*l2.c)/det,(l1.nx*l2.c-l1.c*l2.nx)/det];});
+ const open=o.open||[],act=[...Array(n).keys()].filter(i=>!open.includes(i)),dorm=o.dorm||[],cut=o.cutTo||0;
+ const surf=p=>prof(Math.min(...act.map(i=>dist(i,p))));
+ const top=[],sof=[],cap=[],cop=[],sid=[];
+ const fan=(arr,r,hf)=>{for(let k=1;k<r.length-1;k++)[r[0],r[k],r[k+1]].forEach(p=>arr.push(p[0],hf(p),p[1]));};
+ const b=[0,...brk,1e6];
+ for(const i of act){
+  let reg=poly;for(const j of act)if(j!==i)reg=clip(reg,p=>dist(i,p)-dist(j,p));
+  const ds=dorm.filter(q=>q.e===i).sort((x,y)=>x.s-y.s),hf=p=>prof(dist(i,p));
+  for(let k=0;k<b.length-1;k++){let r=clip(reg,p=>b[k]-dist(i,p));r=clip(r,p=>dist(i,p)-b[k+1]);if(r.length<3)continue;
+   if(ds.length&&b[k+1]<=cut){let lo=-1e6;[...ds.map(q=>[q.s-q.w/2,q.s+q.w/2]),[1e6,1e6]].forEach(([a0,a1])=>{let rr=clip(r,p=>lo-sAt(i,p));rr=clip(rr,p=>sAt(i,p)-a0);if(rr.length>2)fan(top,rr,hf);lo=a1;});}
+   else fan(top,r,hf);}}
+ fan(sof,poly,()=>prof(0)-.2);
+ for(const i of open){const a=poly[i],c=poly[(i+1)%n],N=64,base=o.capBase??prof(0);
+  for(let k=0;k<N;k++){const p0=[a[0]+(c[0]-a[0])*k/N,a[1]+(c[1]-a[1])*k/N],p1=[a[0]+(c[0]-a[0])*(k+1)/N,a[1]+(c[1]-a[1])*(k+1)/N],h0=surf(p0),h1=surf(p1);
+   cap.push(p0[0],base,p0[1],p1[0],base,p1[1],p1[0],h1,p1[1],p0[0],base,p0[1],p1[0],h1,p1[1],p0[0],h0,p0[1]);}}
+ for(const q of dorm){const L=Ls[q.e],a=pts[q.e],P2=(s,d)=>[a[0]+L.tx*s+L.nx*(d-offs[q.e]),a[1]+L.tz*s+L.nz*(d-offs[q.e])];
+  const s0=q.s-q.w/2,s1=q.s+q.w/2,sill=q.sill||120,head=q.head||166,h0=prof(0);
+  const v=(s,d,h)=>{const p=P2(s,d);return[p[0],h,p[1]];};
+  const quad=(arr,A,B,C,Dd)=>arr.push(...A,...B,...C,...A,...C,...Dd);
+  quad(cop,v(s0,0,h0),v(s1,0,h0),v(s1,cut,sill),v(s0,cut,sill));
+  [s0,s1].forEach(s=>{const pp=[v(s,0,h0),v(s,6,prof(6)),v(s,cut,prof(cut)),v(s,cut,sill)];for(let k=1;k<3;k++)sid.push(...pp[0],...pp[k],...pp[k+1]);});
+  quad(sid,v(s0,cut,head),v(s1,cut,head),v(s1,cut,prof(cut)),v(s0,cut,prof(cut)));
+  const gp=P2(q.s,cut-.6);addBox(g,gp[0],gp[1],q.w-5,1.2,sill,head-sill,-Math.atan2(L.tz,L.tx),M.glass,trimLine).castShadow=false;
+  if(q.w>34){const mp=P2(q.s,cut-1);addBox(g,mp[0],mp[1],2,2,sill,head-sill,-Math.atan2(L.tz,L.tx),M.trim,false);}}
+ mesh(g,top,M.roof,true);mesh(g,sof,M.soffit,false);mesh(g,cap,o.capMat||M.siding,false);mesh(g,cop,M.copper,true);mesh(g,sid,M.siding,true);
+ if(o.fascia!==false)act.forEach(i=>{if(offs[i]<=0)return;const a=poly[i],c=poly[(i+1)%n],l=Math.hypot(c[0]-a[0],c[1]-a[1]);
+  addBox(g,(a[0]+c[0])/2,(a[1]+c[1])/2,l,2,prof(0)-7,7,-Math.atan2(c[1]-a[1],c[0]-a[0]),M.trim,false);});}
+const W=(...uv)=>{const r=[];for(let i=0;i<uv.length;i+=2)r.push(P('w',uv[i],uv[i+1]));return r;};
+
+const roofG=new THREE.Group(),secondG=new THREE.Group(),entryG=new THREE.Group(),wall1G=new THREE.Group(),wall2G=new THREE.Group();
+secondG.add(wall2G);root.add(roofG,secondG,entryG,wall1G);
+// the east (bedroom) wing sits three steps (about 1'-6") lower, both floors and its roof
+const DROP=18,wing1G=new THREE.Group(),wing2G=new THREE.Group(),wingRoofG=new THREE.Group(),wall1W=new THREE.Group(),wall2W=new THREE.Group();
+wing1G.position.y=wing2G.position.y=wingRoofG.position.y=-DROP;wing1G.add(wall1W);wing2G.add(wall2W);secondG.add(wing2G);roofG.add(wingRoofG);root.add(wing1G);
+roof(roofG,[[57,280],[242,280],[317,523],[317,643],[57,643]],[14,0,14,14,14],skirt,[10]);
+roof(roofG,[[242,280],[520,178.4],[520,445.8],[317,523]],[14,0,14,0],skirt,[10],{open:[1],capBase:78});
+bays.forEach(p=>roof(roofG,p,[6,6,6,0],hip(80,.45),[],{open:[3],capBase:80}));
+// center block: mansard sides, front left open for the two-story entry glass that sits out on the porch posts
+roof(roofG,[[480,100],[638,100],[638,540],[480,540]],[24,24,0,24],mansard,[6,24],{open:[2],capBase:84,capMat:M.roof,cutTo:24,dorm:[{e:0,s:79,w:42}]});
+// bedroom wing: one mansard, dormers recessed on both long sides and the north end
+roof(wingRoofG,W(-30,0,460,0,460,280,-30,280),[24,24,24,24],mansard,[6,24],{cutTo:24,
+ dorm:[...DORM_BACK.map(u=>({e:0,s:u+30,w:30})),{e:1,s:180,w:30},...DORM_FRONT.map(u=>({e:2,s:460-u,w:30}))]});
+boxIn(wingRoofG,['w',100,-8,50,22,80,165,'brick']);boxIn(roofG,['g',172,374,18,18,60,118,'brick']);
+boxIn(wing2G,['w',100.5,-7.5,49,21,80,85,'brick']);
+// entry: trapezoid glass frame on two white posts, from the front photos
+{const sh=new THREE.Shape([[512,84],[606,84],[595,140],[523,140]].map(([x,y])=>new THREE.Vector2(x,y)));
+ const gm=new THREE.Mesh(new THREE.ShapeGeometry(sh),M.glass);gm.position.z=542;entryG.add(gm);
+ gm.add(new THREE.LineSegments(new THREE.EdgesGeometry(gm.geometry),trimLine));
+ const tr=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([[523,140],[595,140],[559,158]].map(([x,y])=>new THREE.Vector2(x,y)))),M.soffit);tr.position.z=542;entryG.add(tr);
+ tr.add(new THREE.LineSegments(new THREE.EdgesGeometry(tr.geometry),line));
+ [542,576].forEach(x=>addBox(entryG,x,542.5,2.5,2.5,84,56,0,M.trim,false));
+ const fr=(x0,y0,x1,y1)=>{const l=Math.hypot(x1-x0,y1-y0),m=new THREE.Mesh(new THREE.BoxGeometry(l,3.5,3.5),M.trim);m.position.set((x0+x1)/2,(y0+y1)/2,542.5);m.rotation.z=Math.atan2(y1-y0,x1-x0);entryG.add(m);};
+ fr(512,84,523,140);fr(606,84,595,140);fr(521,140,597,140);fr(523,140,559,158);fr(595,140,559,158);fr(559,140,559,158);
+ addBox(entryG,559,542,112,4,76,8,0,M.trim,false);
+ [509.5,608.5].forEach(x=>addBox(entryG,x,541,7,7,7,73,0,M.trim));}
+
+// ================= floors, stair, second floor slab =================
+const fixG=new THREE.Group(),furG=new THREE.Group(),siteG=new THREE.Group();root.add(fixG,furG,siteG);
+function floor(g,pts,m,y=.4){
+ const sh=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z)));
+ const me=new THREE.Mesh(new THREE.ShapeGeometry(sh),m);me.rotation.x=-Math.PI/2;me.position.y=y;me.receiveShadow=true;g.add(me);return me;}
+function slab(g,pts,y0,h,mTop,mSide=M.slab,holes=[],edges=true){
+ const sh=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z)));
+ holes.forEach(hp=>sh.holes.push(new THREE.Path(hp.map(([x,z])=>new THREE.Vector2(x,-z)))));
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:24});
+ const me=new THREE.Mesh(geo,[mTop,mSide]);me.rotation.x=-Math.PI/2;me.position.y=y0;me.castShadow=me.receiveShadow=true;g.add(me);
+ if(edges)me.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),line));return me;}
+const circ=(cx,cz,r,a0=0,a1=360,st=10)=>{const o=[];for(let a=a0;a<=a1+.01;a+=st)o.push([cx+r*Math.cos(a*D),cz+r*Math.sin(a*D)]);return o;};
+ROOMS1.forEach(r=>{r.mesh=floor(r.f==='w'?wing1G:root,r.p.map(([u,v])=>P(r.f,u,v)),new THREE.MeshStandardMaterial({color:FLOOR[r.m],roughness:.95,emissive:0x1f7a6a,emissiveIntensity:0}));});
+bays.forEach(p=>floor(root,p,std(FLOOR.wood)));
+[[[57,280],[242,280],[317,523],[317,643],[57,643]],[[242,280],[480,193],[480,461],[317,523]],[[480,100],[638,100],[638,510],[480,510]],...bays].forEach(p=>slab(fixG,p,-22,21.8,M.found,M.found,[],false));
+floor(root,[[480,510],[638,510],[638,540],[480,540]],M.stone,.5);
+const furW=new THREE.Group();furW.position.y=-DROP;furG.add(furW);
+FIX.forEach(b=>boxIn(b[0]==='w'?wing1G:fixG,b));FURN.forEach(b=>boxIn(b[0]==='w'?furW:furG,b));
+{const[x,z]=P('w',287,24);const c=new THREE.Mesh(new THREE.CylinderGeometry(6,5,15,20),M.app);c.position.set(x,7.5,z);c.castShadow=true;wing1G.add(c);}
+// curved stair: rises from the foyer along the right wall and turns left onto the balcony
+{const cx=590,cz=400,rx=30,ry=55,n=15,a0=50,a1=-90,hw=16;
+ const pt=(a,o)=>{const c=Math.cos(a*D),s=Math.sin(a*D);let nx=c/rx,nz=s/ry;const l=Math.hypot(nx,nz);return[cx+rx*c+nx/l*o,cz+ry*s+nz/l*o];};
+ for(let i=0;i<n;i++){const aa=a0+(a1-a0)*i/n,ab=a0+(a1-a0)*(i+1)/n;slab(fixG,[pt(aa,-hw),pt(aa,hw),pt(ab,hw),pt(ab,-hw)],0,(i+1)*L2/n,M.stair,M.wall);}
+ const N=48,arr=[],cap=[];for(let k=0;k<N;k++){const p=pt(a0+(a1-a0)*k/N,-hw-2),q=pt(a0+(a1-a0)*(k+1)/N,-hw-2),ha=L2*k/N+36,hb=L2*(k+1)/N+36;
+  arr.push(p[0],0,p[1],q[0],0,q[1],q[0],hb,q[1],p[0],0,p[1],q[0],hb,q[1],p[0],ha,p[1]);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(q[0]-p[0],q[1]-p[1])+.6,2,5),M.trim);m.position.set((p[0]+q[0])/2,(ha+hb)/2+1,(p[1]+q[1])/2);m.rotation.y=-Math.atan2(q[1]-p[1],q[0]-p[0]);m.rotation.z=Math.atan2(hb-ha,Math.hypot(q[0]-p[0],q[1]-p[1]));fixG.add(m);}
+ mesh(fixG,arr,std(0xe8e2d4,{side:DS}),false);}
+slab(secondG,[[480,100],[638,100],[638,339],[480,339]],H,10,M.carpet);
+slab(wing2G,W(0,0,460,0,460,280,102,280),H,9.6,M.carpet);
+addBox(secondG,527,339,94,5,L2,36,0,std(0xe8e2d4));addBox(secondG,527,339,96,6,L2+36,2,0,M.trim,false);
+// three steps down into the sunken wing, on both floors
+addBox(fixG,638,330,260,6,-DROP,DROP,Math.PI/2,M.found,false);
+addBox(fixG,645,480,10,40,-DROP,12,0,M.stone);addBox(fixG,655,480,10,40,-DROP,6,0,M.stone);
+addBox(secondG,645,320,10,40,L2-DROP,12,0,M.carpet);addBox(secondG,655,320,10,40,L2-DROP,6,0,M.carpet);
+
+// ================= site: patio, pool, walks, beds, driveway (from the aerials and patio photos) =================
+const sstep=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k);};
+const inPoly=(p,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,zi]=poly[i],[xj,zj]=poly[j];if((zi>p[1])!==(zj>p[1])&&p[0]<(xj-xi)*(p[1]-zi)/(zj-zi)+xi)c=!c;}return c;};
+// ground falls away toward the sunken east wing (a shelf around it that fades out across the yard)
+function terr0(x,z){const dx=x-638,dz=z-200,c=Math.cos(20*D),s=Math.sin(20*D),u=dx*c+dz*s,v=-dx*s+dz*c;
+ const du=Math.max(0,-u,u-460),dv=Math.max(0,-v,v-280),d=Math.hypot(du,dv);if(d<=0)return -DROP-1;
+ const w=sstep(100,300,v),f=((1-w)*sstep(-40,80,u)+w*sstep(60,200,u))*(1-sstep(90,230,d));
+ return -DROP-.5+(-1-DROP*f+DROP+.5)*sstep(8,110,d);}
+// back yard and pool sit 36" above the patio; the patio, raised bed and house keep the upper grade
+const YD=30;function yardD(x,z){const dc=Math.max(0,Math.hypot(x-318,z-22)-106);
+ const r1=Math.hypot(Math.max(0,220-x,x-800),Math.max(0,-44-z)),r2=Math.hypot(Math.max(0,700-x,x-800),Math.max(0,-66-z));
+ return Math.min(dc,r1,r2,Math.max(0,40-z));}
+function terr(x,z){return terr0(x,z)+YD*sstep(0,26,yardD(x,z))*(1-sstep(700,1100,Math.hypot(x-540,z+350)));}
+{const TS=3600,TN=240,tg=new THREE.PlaneGeometry(TS,TS,TN,TN);tg.rotateX(-Math.PI/2);const tp=tg.attributes.position,tc=[];
+ for(let i=0;i<tp.count;i++){const x=tp.getX(i)+CX,z=tp.getZ(i)+CZ;tp.setY(i,terr(x,z));
+  const sp=z<40&&z>-780&&x>120&&x<940&&!(x>400&&x<690&&z>-640&&z<-60)?(Math.floor((x*.394-z*.919)/24)%2?1.045:.955):1;tc.push(sp,sp,sp);}
+ tg.setAttribute('color',new THREE.Float32BufferAttribute(tc,3));tg.computeVertexNormals();
+ M.lawn.vertexColors=true;const gm=new THREE.Mesh(tg,M.lawn);gm.position.set(CX,0,CZ);gm.receiveShadow=true;root.add(gm);
+ const sq=(h)=>[[CX-h,CZ-h],[CX+h,CZ-h],[CX+h,CZ+h],[CX-h,CZ+h]].map(([x,z])=>new THREE.Vector2(x,-z));
+ const fs=new THREE.Shape(sq(8000));fs.holes.push(new THREE.Path(sq(TS/2-6).reverse()));
+ const far=new THREE.Mesh(new THREE.ShapeGeometry(fs),M.lawn2);far.rotation.x=-Math.PI/2;far.position.y=-1.4;far.receiveShadow=true;root.add(far);}
+function drape(g,poly,m,lift=.7,st=12){const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs),arr=[],V=(x,z)=>[x,terr(x,z)+lift,z];
+ for(let x=x0;x<x1;x+=st)for(let z=z0;z<z1;z+=st){const a=V(x,z),b=V(x+st,z),c=V(x+st,z+st),d=V(x,z+st);
+  if(inPoly([x+st*.66,z+st*.33],poly))arr.push(...a,...c,...b);if(inPoly([x+st*.33,z+st*.66],poly))arr.push(...a,...d,...c);}
+ const me=mesh(g,arr,m,false);if(me)me.castShadow=false;}
+function path(g,pts,w,h,m){const cyl=(x,z)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(w/2,w/2,h+3,24),m);c.position.set(x,terr(x,z)+h/2-.5,z);c.receiveShadow=true;g.add(c);};cyl(...pts[0]);
+ for(let i=0;i<pts.length-1;i++){const[a0,a1]=pts[i],[b0,b1]=pts[i+1],n=Math.max(1,Math.ceil(Math.hypot(b0-a0,b1-a1)/30));
+  for(let k=0;k<n;k++){const x0=a0+(b0-a0)*k/n,z0=a1+(b1-a1)*k/n,x1=a0+(b0-a0)*(k+1)/n,z1=a1+(b1-a1)*(k+1)/n;
+   const me=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(x1-x0,z1-z0),h+3,w),m);me.position.set((x0+x1)/2,terr((x0+x1)/2,(z0+z1)/2)+h/2-.5,(z0+z1)/2);me.rotation.y=-Math.atan2(z1-z0,x1-x0);me.receiveShadow=true;g.add(me);cyl(x1,z1);}}}
+const wallRun=(g,pts,th,h,m,y0=0)=>{for(let i=0;i<pts.length-1;i++){const[a0,a1]=pts[i],[b0,b1]=pts[i+1];addBox(g,(a0+b0)/2,(a1+b1)/2,Math.hypot(b0-a0,b1-a1)+th*.6,th,y0,h,-Math.atan2(b1-a1,b0-a0),m);}};
+const pillar=(x,z)=>{addBox(siteG,x,z,18,18,0,32,0,M.block);addBox(siteG,x,z,23,23,32,3,0,M.deck);};
+// upper patio along the kitchen, round fire-bowl patio with its curved seat wall
+slab(siteG,[[480,193],[242,280],[226,232],[222,90],[300,46],[420,30],[486,52],[486,100],[480,100]],-.5,4,M.patio);
+slab(siteG,circ(318,22,100,0,360,10),-.5,3.6,M.patio);
+wallRun(siteG,circ(318,22,104,140,300,8),11,34,M.block,0);
+wallRun(siteG,[[226,232],[220,150],[222,96]],10,18,M.block);
+[[436,-26],[516,-26],[230,150],[256,-58]].forEach(([x,z])=>pillar(x,z));
+// steps down to the pool deck, brick bands
+for(let k=1;k<=5;k++){const top=3.5+5.8*k,zc=-30-9*k+4.5;addBox(siteG,476,zc,76,9.5,0,top,0,M.patio);addBox(siteG,476,zc+3.2,76,2.6,top,.25,0,M.edge,false);
+ [433,519].forEach(x=>addBox(siteG,x,zc,10,9.5,0,top+8,0,M.block));}
+// raised bed by the steps and the big curved bed behind the house
+slab(siteG,[[524,-58],[640,-58],[640,74],[524,74]],0,33,M.mulch,M.block);
+const BACKBED=[[640,-60],[700,-62],[770,-35],[795,30],[790,100],[770,180],[740,236],[638,200],[640,74]];drape(siteG,BACKBED,M.mulch);
+// pool
+const deckOut=[[410,-74],[674,-74]],rr=70;
+for(let a=0;a<=90;a+=10)deckOut.push([674-rr+rr*Math.cos(a*D),-614+rr-rr*Math.sin(a*D)]);
+for(let a=90;a<=180;a+=10)deckOut.push([410+rr+rr*Math.cos(a*D),-614+rr-rr*Math.sin(a*D)]);
+slab(siteG,deckOut.reverse(),28.5,4,M.deck,M.deck,[[[458,-122],[614,-122],[614,-518],[458,-518]]]);
+floor(siteG,[[458,-122],[614,-122],[614,-518],[458,-518]],M.water,31.2);
+slab(siteG,circ(362,-640,34),28.5,3.5,M.patio);{const fp=new THREE.Mesh(new THREE.CylinderGeometry(14,14,9,24),M.edge);fp.position.set(362,36.5,-640);siteG.add(fp);}
+// timber pergola with a metal roof by the kitchen slider
+{const g=new THREE.Group();g.position.set(242,0,280);g.rotation.y=20*D;root.add(g);siteG.attach(g);
+ [[148,-12],[232,-12],[148,-112],[232,-112]].forEach(([u,v])=>addBox(g,u,v,7,7,3.5,92,0,M.timber));
+ [-12,-112].forEach(v=>addBox(g,190,v,96,6,92,7,0,M.timber));
+ const r=new THREE.Mesh(new THREE.BoxGeometry(108,1.5,122),M.metal);r.position.set(190,103,-60);r.rotation.x=-Math.atan(14/110);r.castShadow=true;g.add(r);}
+// walk along the utility wall to the driveway gate
+path(siteG,[[226,236],[120,238],[64,250]],32,2.5,M.walk);
+// front stoop, curved walk with brick border, front beds and boulders
+slab(siteG,[[466,510],[652,510],[652,562],[466,562]],-20,27,M.walk,M.block);slab(siteG,[[490,562],[628,562],[628,576],[490,576]],-20,23.5,M.walk,M.block);
+path(siteG,[[559,580],[546,620],[505,656],[440,686],[372,708],[332,718]],50,2.4,M.edge);
+path(siteG,[[559,580],[546,620],[505,656],[440,686],[372,708],[332,718]],38,2.8,M.walk);
+const FRONTL=[[57,652],[322,652],[330,556],[470,505],[470,556],[500,585],[524,606],[470,646],[400,672],[260,688],[57,690]];drape(siteG,FRONTL,M.mulch);
+const WINGF=W(102,288,470,288,470,320,380,334,240,332,140,330,102,318);drape(siteG,WINGF,M.mulch);
+drape(siteG,[[656,512],[690,505],[700,560],[660,570]],M.mulch);
+const UTILBED=[[60,252],[240,252],[242,277],[60,277]];drape(siteG,UTILBED,M.mulch);
+const rockGeo=new THREE.IcosahedronGeometry(1,0);
+[[470,640,12],[300,672,10],[180,676,9],[690,560,9],[740,568,11],[620,40,10],[780,60,13],[350,-70,8]].forEach(([x,z,s])=>{const r=new THREE.Mesh(rockGeo,M.rock);r.scale.set(s*1.3,s*.8,s);r.position.set(x,terr(x,z)+s*.4,z);r.rotation.y=x;r.castShadow=true;siteG.add(r);});
+// planting: shrubs in every bed, gold and burgundy alternating along the wing front as in the photos
+const bushGeo=new THREE.IcosahedronGeometry(1,1),BUSH=[0x4f6b3a,0x6d8a45,0xa9b83c,0x6e3b3b].map(c=>std(c,{flatShading:true}));
+const bush=(x,z,r,ci,base)=>{const b=new THREE.Mesh(bushGeo,BUSH[ci]);b.scale.set(r,r*.8,r);b.position.set(x,(base??terr(x,z))+r*.6,z);b.rotation.y=x*.1;b.castShadow=true;siteG.add(b);};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const scatter=(poly,n,r0,r1,cols,base)=>{const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);let k=0,tr=0;
+ while(k<n&&tr<800){tr++;const p=[x0+(x1-x0)*rnd(),z0+(z1-z0)*rnd()];if(!inPoly(p,poly))continue;bush(p[0],p[1],r0+(r1-r0)*rnd(),cols[k%cols.length],base);k++;}};
+scatter(BACKBED,16,7,14,[0,1,2,1,3]);scatter([[532,-50],[632,-50],[632,66],[532,66]],6,6,10,[2,1,0],33);scatter(FRONTL,12,7,15,[0,1,0,3]);
+for(let u=125;u<=440;u+=26){const[x,z]=P('w',u,302);bush(x,z,(u-125)%52?7:9,(u-125)%52?3:2);}
+for(let x=72;x<=230;x+=26)bush(x,265,7,(x-72)%52?1:0);
+[[436,-26],[516,-26],[230,150],[256,-58]].forEach(([x,z])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(9,6,13,20),M.pot);p.position.set(x,41.5,z);p.castShadow=true;siteG.add(p);});
+// patio and pool furniture (Furniture chip)
+{const g=new THREE.Group();g.position.set(242,0,280);g.rotation.y=20*D;furG.add(g);
+ addBox(g,190,-62,64,30,3.5,26,0,M.metal);[[168,-86],[190,-86],[212,-86],[168,-38],[190,-38],[212,-38]].forEach(([u,v])=>addBox(g,u,v,12,12,3.5,30,0,M.metal,false));}
+{const fb=new THREE.Mesh(new THREE.CylinderGeometry(10,6,18,20),M.rust);fb.position.set(318,12.5,22);fb.castShadow=true;furG.add(fb);
+ [0,90,180,270].forEach(a=>addBox(furG,318+40*Math.cos(a*D),22+40*Math.sin(a*D),16,16,3.5,24,-a*D,M.metal,false));}
+[-210,-280,-350].forEach(z=>addBox(furG,644,z,22,60,32.5,9,0,M.trim));
+// driveway loop to the street and the garage apron
+path(siteG,[[740,1330],[740,775],[700,726],[60,726],[-40,690],[-40,1330]],100,1.5,M.asph);
+slab(siteG,[[-130,380],[57,380],[57,690],[-130,690]],-.5,2,M.asph,M.asph,[],false);
+slab(siteG,[[-1200,1300],[2200,1300],[2200,1420],[-1200,1420]],-.5,1.6,M.asph,M.asph,[],false);
+
+// ================= labels =================
+const labHost=$('#labels'),v3=new THREE.Vector3();
+const mkLabels=(list,y)=>list.forEach((r,i)=>{const b=document.createElement('button');b.className='mlab';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<span></span><small></small>';b.firstChild.textContent=r.n;b.lastChild.textContent=r.d;if(!r.d)b.lastChild.remove();
+ r.at3=P(r.f,...r.at);r.y=y;b.onclick=()=>pick(list,i);labHost.appendChild(b);r.el=b;});
+mkLabels(ROOMS1,6);mkLabels(ROOMS2,L2+6);[...ROOMS1,...ROOMS2].forEach(r=>{if(r.f==='w')r.y-=DROP;});
+function pick(list,i){
+ ROOMS1.forEach((r,j)=>{const on=list===ROOMS1&&j===i;r.mesh.material.emissiveIntensity=on?.45:0;r.el.setAttribute('aria-pressed',on);});
+ ROOMS2.forEach((r,j)=>r.el.setAttribute('aria-pressed',list===ROOMS2&&j===i));
+ const r=list[i],tg=new THREE.Vector3(r.at3[0]-CX,r.y,r.at3[1]-CZ);
+ fly(tg.clone().add(new THREE.Vector3(-150,360,300)),tg);setView(null);}
+
+// ================= state =================
+const S={roof:true,second:true,site:true,furn:true,lab:true,style:'color',ft:8};const NL={at3:[1050,-200],y:2,el:null};
+let tw=null;const anims=[];
+function fly(pos,tgt,ms=950){tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:pos,t1:tgt,s:performance.now(),ms};}
+function lift(g,on,dy){anims.push({g,from:on?dy:g.position.y,to:on?0:dy,s:performance.now(),ms:520,hide:!on});if(on){g.visible=true;g.position.y=dy;}}
+function refresh(){
+ const cutOK=!S.roof;$('#wh').disabled=!cutOK;$('#rngWrap').setAttribute('aria-disabled',!cutOK);
+ const cap=S.ft*10;
+ const c1=S.second||S.roof?H:cap,c2=S.second&&!S.roof?Math.min(75,cap):75;
+ buildWalls(wall1G,pc1,0,c1,bricks);buildWalls(wall1W,pc1w,0,c1,bricksW);
+ buildWalls(wall2G,pc2,L2,c2,null);buildWalls(wall2W,pc2w,L2,c2,null);
+ entryG.visible=S.roof||S.second;siteG.visible=S.site;furG.visible=S.furn;
+ const show1=S.lab&&!S.roof&&!S.second,show2=S.lab&&!S.roof&&S.second;
+ ROOMS1.forEach(r=>r.el.hidden=!show1);ROOMS2.forEach(r=>r.el.hidden=!show2);
+ [['cRoof','roof'],['c2nd','second'],['cSite','site'],['cFurn','furn'],['cLab','lab']].forEach(([id,k])=>$('#'+id).setAttribute('aria-pressed',S[k]));}
+function setRoof(on){if(S.roof===on)return;S.roof=on;lift(roofG,on,160);refresh();}
+function setSecond(on){if(S.second===on)return;S.second=on;lift(secondG,on,110);refresh();}
+$('#cRoof').onclick=()=>setRoof(!S.roof);$('#c2nd').onclick=()=>setSecond(!S.second);
+$('#cSite').onclick=()=>{S.site=!S.site;refresh();};$('#cFurn').onclick=()=>{S.furn=!S.furn;refresh();};$('#cLab').onclick=()=>{S.lab=!S.lab;refresh();};
+const ftIn=v=>`${Math.floor(v)}'-${Math.round((v%1)*12)}"`;
+$('#wh').oninput=e=>{S.ft=+e.target.value;$('#whv').textContent=ftIn(S.ft);refresh();};
+// sun from the real solar path at about 41.5 N; true north from the aerial: the back faces NNW, the front SSE
+const LAT=41.5*D,NV=[0.394,-0.919],EV=[0.919,0.394];S.tod=15;S.dec=0;S.shade=.7;
+function setSun(){const Hh=(S.tod-12)*15*D,dl=S.dec*D;
+ const alt=Math.asin(Math.sin(LAT)*Math.sin(dl)+Math.cos(LAT)*Math.cos(dl)*Math.cos(Hh));
+ const az=Math.atan2(Math.sin(Hh),Math.cos(Hh)*Math.sin(LAT)-Math.tan(dl)*Math.cos(LAT))+Math.PI;
+ const a2=Math.max(alt,.04),east=Math.sin(az)*Math.cos(a2),north=Math.cos(az)*Math.cos(a2);
+ sun.position.set((east*EV[0]+north*NV[0])*2400,Math.sin(a2)*2400,(east*EV[1]+north*NV[1])*2400);
+ const day=alt<=0?0:Math.min(1,alt/(10*D)),k=S.shade*day;
+ sun.intensity=.95*k;hemi.intensity=1.02-.64*k;
+ const h=Math.floor(S.tod),mn=Math.round((S.tod-h)*60);$('#todv').textContent=`${(h+11)%12+1}:${String(mn).padStart(2,'0')} ${h<12?'am':'pm'}`;
+ $('#shadev').textContent=Math.round(S.shade*100)+'%';}
+$('#tod').oninput=e=>{S.tod=+e.target.value;setSun();};
+$('#shade').oninput=e=>{S.shade=+e.target.value;setSun();};
+[['mJun',23.44],['mMar',0],['mDec',-23.44]].forEach(([id,dv])=>$('#'+id).onclick=()=>{S.dec=dv;['mJun','mMar','mDec'].forEach(b=>$('#'+b).setAttribute('aria-pressed',b===id));setSun();});
+// north arrow
+{const ac=[1050,-300],ap=(a,b)=>[ac[0]+NV[0]*a+EV[0]*b,ac[1]+NV[1]*a+EV[1]*b];NL.at3=ap(88,0);
+ const sh=new THREE.Shape([ap(50,0),ap(-45,26),ap(-22,0),ap(-45,-26)].map(([x,z])=>new THREE.Vector2(x,-z)));const a=new THREE.Mesh(new THREE.ShapeGeometry(sh),std(0x1a1a1a,{side:DS}));a.rotation.x=-Math.PI/2;a.position.y=terr(ac[0],ac[1])+1;NL.y=a.position.y+1;root.add(a);
+ const nl=document.createElement('div');nl.className='mlab';nl.textContent='N';nl.style.pointerEvents='none';labHost.appendChild(nl);NL.el=nl;}
+
+// click the roof (or the second floor) in the model to lift it off
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+R.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};});
+R.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6||performance.now()-down.t>500){down=null;return;}down=null;
+ const rc=R.domElement.getBoundingClientRect();ptr.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(ptr,cam);
+ const targets=[];if(S.roof)targets.push(roofG);if(S.second)targets.push(secondG);
+ const hit=ray.intersectObjects(targets,true).find(h=>h.object.isMesh);if(!hit)return;
+ let o=hit.object;while(o&&o!==roofG&&o!==secondG)o=o.parent;
+ if(o===roofG)setRoof(false);else if(o===secondG)setSecond(false);});
+
+// ================= views & style =================
+const VIEWS={v3d:[[-950,1150,1350],[40,60,120]],vfront:[[90,150,1080],[40,105,230]],vback:[[-60,300,-1150],[40,90,-140]],vplan:[[-2.4,3100,5.5],[0,0,0]]};
+function setView(id){Object.keys(VIEWS).forEach(k=>$('#'+k).setAttribute('aria-pressed',k===id));
+ if(id){const[p,tg]=VIEWS[id],k=innerWidth<700?1.5:1;fly(new THREE.Vector3(p[0]*k,p[1]*k,p[2]*k),new THREE.Vector3(...tg));
+  ROOMS1.forEach(r=>{r.mesh.material.emissiveIntensity=0;r.el.setAttribute('aria-pressed','false');});}}
+Object.keys(VIEWS).forEach(k=>$('#'+k).onclick=()=>setView(k));
+const PAL={color:{ext:0x8e9884,siding:0x8e9884,roof:0x4a4e56,brick:0x9b4e3a,patio:0xc4b59c,block:0xa98f74,deck:0xdcd6ca,asph:0x3f4245,mulch:0x3d342e,water:0x4ea3b5,walk:0xb9ab95,edge:0x8f4a3c,copper:0x7a5238,stair:0x2e3036,rock:0x8d8a83,timber:0x9a7a58,metal:0x6c7075,gd:0xf1efe9},
+ model:{ext:0xf7f6f2,siding:0xf3f2ee,roof:0xe2e0d9,brick:0xe6e1d8,patio:0xeceae4,block:0xe2dfd8,deck:0xf1efe9,asph:0xd9d7d0,mulch:0xd2cfc8,water:0xcfe3ea,walk:0xe9e6df,edge:0xdedad2,copper:0xdcd8cf,stair:0xe4e1da,rock:0xd6d3cc,timber:0xe0ddd5,metal:0xd8d6cf,gd:0xf4f3ef}};
+function style(){const cs=getComputedStyle($('#app')),g=k=>cs.getPropertyValue(k).trim();
+ Object.entries(PAL[S.style]).forEach(([k,c])=>M[k].color.setHex(c));
+ M.wall.color.set(g('--wall'));line.color.set(g('--line'));scene.fog.color.set(g('--bg'));
+ M.lawn.color.set(S.style==='color'?'#6f8f4f':g('--board'));M.lawn2.color.copy(M.lawn.color);
+ trimLine.color.set(S.style==='color'?'#ffffff':g('--line'));
+ $('#sColor').setAttribute('aria-pressed',S.style==='color');$('#sModel').setAttribute('aria-pressed',S.style==='model');}
+$('#sColor').onclick=()=>{S.style='color';style();};$('#sModel').onclick=()=>{S.style='model';style();};
+new MutationObserver(style).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',style);
+
+style();refresh();setSun();
+cam.position.set(-2400,2600,3300);ctl.target.set(0,0,0);setView('v3d');
+
+// ================= loop =================
+const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();});
+ro.observe(host);
+const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){
+ if(tw){let k=reduce?1:Math.min(1,(now-tw.s)/tw.ms);const e=ease(k);cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(k===1)tw=null;}
+ for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=reduce?1:Math.min(1,(now-a.s)/a.ms);a.g.position.y=a.from+(a.to-a.from)*ease(k);if(k===1){if(a.hide)a.g.visible=false;anims.splice(i,1);}}
+ ctl.update();R.render(scene,cam);
+ if(S.lab||true){const w=host.clientWidth,h=host.clientHeight;
+  [...ROOMS1,...ROOMS2,NL].forEach(r=>{if(r.el.hidden)return;v3.set(r.at3[0]-CX,r.y,r.at3[1]-CZ).project(cam);const off=v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1;
+   r.el.style.visibility=off?'hidden':'visible';
+   if(!off)r.el.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-50%)`;});}
+ requestAnimationFrame(frame);}
+ctl.addEventListener('start',()=>{tw=null;Object.keys(VIEWS).forEach(k=>$('#'+k).setAttribute('aria-pressed','false'));});
+requestAnimationFrame(frame);
+}
+}
+</script>
+
+
+<h2>How it came together</h2>
+<p>I gave Claude the plan sheets first and had it redraw both floors cleanly in a drafting style. The first floor became the base of the model, and every later step was a correction against reality: a pile of my own photos of the front, back and patio, plus two aerial views, one in summer and one with snow showing the driveway loop.</p>
+<p>Most of the work was in the details the plans never showed. The mansard roof overhangs the walls, and the second-floor windows sit back inside it with trapezoid cheeks and copper sills sloping to the gutter. The entry glass narrows as it rises and stands out on two white posts. The stair rises along the foyer wall and turns left onto a balcony. The whole east wing sits three steps lower than the rest of the house, and the back yard and pool sit about three feet above the patio, held up by the curved seat wall.</p>
+
+<h2>What you can do with it</h2>
+<ul>
+<li><b>Peel it apart.</b> Lift off the roof, then the second floor, and drop the wall height to see each room from above.</li>
+<li><b>Move the sun.</b> The house is set to true north, and the sun follows its real path across the sky by time of day for June, March or December. A separate slider sets how deep the shadows are.</li>
+<li><b>Switch the look.</b> Color uses the real siding, shingle, brick and paver colors; Model turns it into a white study model.</li>
+<li><b>Jump to a view.</b> Front, back and plan views line up with where the photos were taken.</li>
+</ul>
+
+<div class="callout"><b>What's approximate.</b> Room sizes are traced from the plans, and roof pitches and heights are estimated from photos. It's a good likeness, not a survey.</div>
+
+<p>Built with three.js in a single page, no frameworks.</p>
+
+  </article>
+</main>
+
+<footer class="wrap foot">Nick DiGiorgio · Maker, educator, Fab Foundation</footer>
+</body>
+</html>
