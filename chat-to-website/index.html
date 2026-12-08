@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From chat to website in one sentence · Nick DiGiorgio</title>
+<meta name="description" content="How I set up Claude, GitHub and Netlify so that saying “publish this” puts a designed page online in about a minute.">
+<meta property="og:title" content="From chat to website in one sentence">
+<meta property="og:description" content="How I set up Claude, GitHub and Netlify so that saying “publish this” puts a designed page online in about a minute.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ndigi-publish26.netlify.app/chat-to-website/">
+<meta property="og:image" content="https://ndigi-publish26.netlify.app/chat-to-website/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>Nick&nbsp;DiGiorgio&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">Process</div>
+    <h1>From chat to website in one sentence</h1>
+    <p class="dek">How I set up Claude, GitHub and Netlify so that saying “publish this” puts a designed page online in about a minute.</p>
+    <div class="byline">December 8, 2026 · Nick DiGiorgio</div>
+
+    <style>
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 28px 0 8px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--paper); }
+  .flow > div { padding: 16px 14px; border-right: 1px solid var(--rule); position: relative; }
+  .flow > div:last-child { border-right: 0; background: var(--board); color: var(--board-ink); }
+  .flow b { display: block; font: 400 24px/1.1 var(--serif); }
+  .flow span { display: block; font: 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
+  .flow > div:last-child span { color: #cfcfcf; }
+  .flow .n { font: 600 11px/1 var(--mono); color: var(--accent); letter-spacing: .1em; margin-bottom: 8px; }
+  @media (max-width: 640px) { .flow { grid-template-columns: 1fr 1fr; } .flow > div:nth-child(2) { border-right: 0; } .flow > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); } }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .split > div { border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; background: var(--paper); }
+  .split .lbl { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  .split ul { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+</style>
+
+<p>I make a lot of things with Claude: tools, explainers, guides, small apps. Until now, getting any of them onto the web meant dragging files into Netlify Drop or opening GitHub Desktop. Today I set up a system where I say "publish this" and it's live a minute later, with a link I can share.</p>
+
+<div class="flow" role="img" aria-label="Ask, then Claude builds, then GitHub, then Netlify, then live">
+  <div><div class="n">01</div><b>Ask</b><span>"Publish this"</span></div>
+  <div><div class="n">02</div><b>Build</b><span>Claude designs the page</span></div>
+  <div><div class="n">03</div><b>Push</b><span>One commit to GitHub</span></div>
+  <div><div class="n">04</div><b>Live</b><span>Netlify deploys it</span></div>
+</div>
+<figure style="margin-top:0"><figcaption>Claude never touches Netlify. It only pushes to GitHub, and Netlify picks it up from there.</figcaption></figure>
+
+<h2>Two drawers, not one junk drawer</h2>
+<p>The real problem turned out to be organization, not publishing. My GitHub had school projects and personal projects all mixed together under one account. So I split them:</p>
+
+<div class="split">
+  <div><div class="lbl" style="color:#1f7a6a">Personal · ndigi-code</div>This site. Maker experiments, tools, Institute material, notes.<ul><li>Teal accent</li><li>"Publish this" goes here by default</li></ul></div>
+  <div><div class="lbl" style="color:#d9542b">School · hawken-fabplay</div>A GitHub organization for Hawken work, with its own site at <a href="https://hawken-fabplay.netlify.app">FabPlay Published</a>.<ul><li>Orange accent</li><li>"Publish this for school"</li></ul></div>
+</div>
+
+<p>The organization means school work lives in a school space. I can add colleagues to it without opening up my personal repos, and if the work ever needs a new owner, it can be handed over cleanly.</p>
+
+<h2>What I learned setting it up</h2>
+<h3>Netlify's free plan won't deploy private organization repos</h3>
+<p>I hit an upgrade wall immediately. The fix was free: make the publishing repo public. Everything in it is going on a public website anyway. Anything sensitive, like the faculty TV board, stays in its own private repo.</p>
+<h3>One repo per site, not one per page</h3>
+<p>Every quick page is a folder in a single repo. Bigger projects with their own domain or collaborators still get their own repos. If a quick page grows up, it can move out.</p>
+<h3>Write the rules down where the AI will read them</h3>
+<p>Each repo has a <code>PUBLISHING.md</code>: folder structure, house style and, most importantly, privacy rules. No student names or faces without permission, nothing from internal school systems. Claude reads it before every publish, so the rules don't depend on me remembering to say them.</p>
+<h3>No build step, no fetch</h3>
+<p>The sites are plain HTML, CSS and one small script. The list of posts lives in a local <code>.js</code> file instead of being fetched, because the school's managed Chrome blocks external fetches. It works anywhere, including when opened straight from disk.</p>
+
+<blockquote>The best publishing system is the one that's easier than not publishing.</blockquote>
+
+<h2>The pieces</h2>
+<ul>
+  <li><strong>GitHub:</strong> a personal account plus a free organization for school work.</li>
+  <li><strong>Netlify:</strong> one free site per publishing repo, auto-deploying on every push.</li>
+  <li><strong>Claude:</strong> builds each page in the site's style, makes a share image, checks it on desktop and phone, and pushes.</li>
+  <li><strong>A saved skill:</strong> so "publish this" runs the same steps every time.</li>
+</ul>
+<p>This post was the first real thing published with it.</p>
+
+  </article>
+</main>
+
+<footer class="wrap foot">Nick DiGiorgio · Maker, educator, Fab Foundation</footer>
+</body>
+</html>

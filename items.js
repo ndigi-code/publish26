@@ -5,10 +5,10 @@
 */
 window.PUBLISHED = [
   {
-    slug: "hello",
-    title: "Hello, world (again)",
-    summary: "A test page to confirm publishing works end to end: Claude → GitHub → Netlify.",
+    slug: "chat-to-website",
+    title: "From chat to website in one sentence",
+    summary: "How I set up Claude, GitHub and Netlify so that saying “publish this” puts a designed page online in about a minute.",
     date: "2026-12-08",
-    tag: "notes"
+    tag: "process"
   }
 ];
