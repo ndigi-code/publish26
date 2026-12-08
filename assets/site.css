@@ -97,6 +97,13 @@ img { max-width: 100%; height: auto; }
   font: 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
   background: var(--board); color: var(--board-ink); padding: 6px 8px; border-radius: 3px; white-space: nowrap;
 }
+.board .tag.sec { background: var(--accent); color: #fff; }
+.board .ord { font: 600 13px/1.2 var(--mono); color: var(--accent); letter-spacing: .06em; }
+.section-head { padding: 48px 0 24px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
+.section-head .kicker { font: 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.section-head h1 { font: 400 clamp(40px, 8vw, 80px)/.98 var(--serif); margin: 12px 0 12px; }
+.section-head p { max-width: 60ch; color: var(--ink-soft); margin: 0; font-size: 19px; }
+.section-intro { max-width: var(--measure); padding: 8px 0 4px; }
 .empty { padding: 40px 0; color: var(--ink-soft); font-family: var(--mono); font-size: 14px; }
 @media (max-width: 640px) {
   .board a { grid-template-columns: 1fr; gap: 6px; }

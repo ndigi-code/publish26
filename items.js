@@ -2,6 +2,12 @@
   The list of everything published on this site. The home page reads this.
   Newest first. To add a page: make a folder with an index.html, then add an entry here.
   slug · title · summary · date (YYYY-MM-DD) · tag (one short word)
+
+  Sections (a project with several pages):
+    the section itself:  { slug: "nerdy-derby", type: "section", title, summary, date, tag }
+    a page inside it:    { slug: "nerdy-derby/rules", section: "nerdy-derby", order: 1, title, summary, date, tag }
+  Pages with a "section" are listed on that section's landing page, not on the home page.
+  "order" is optional: numbered pages show in that order, the rest newest-first.
 */
 window.PUBLISHED = [
   {

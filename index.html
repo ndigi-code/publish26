@@ -53,7 +53,7 @@
   function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
 
   var tags = ['all'];
-  items.forEach(function (i) { if (i.tag && tags.indexOf(i.tag) < 0) tags.push(i.tag); });
+  items.forEach(function (i) { if (!i.section && i.tag && tags.indexOf(i.tag) < 0) tags.push(i.tag); });
   tags.forEach(function (t) {
     var b = document.createElement('button');
     b.className = 'chip'; b.type = 'button'; b.textContent = t;
@@ -63,9 +63,17 @@
   });
   if (tags.length < 3) tagBox.style.display = 'none';
 
+  function tagFor(i) {
+    if (i.type === 'section') {
+      var n = items.filter(function (c) { return c.section === i.slug; }).length;
+      return '<span class="tag sec">Section · ' + n + '</span>';
+    }
+    return '<span class="tag">' + esc(i.tag) + '</span>';
+  }
   function render() {
     var term = q.value.trim().toLowerCase();
     var shown = items.filter(function (i) {
+      if (i.section && !term) return false;           // section pages live on their section's landing page
       if (active !== 'all' && i.tag !== active) return false;
       return !term || (i.title + ' ' + i.summary).toLowerCase().indexOf(term) > -1;
     });
@@ -73,9 +81,9 @@
       return '<li><a href="/' + esc(i.slug) + '/">' +
         '<span class="d">' + esc(fmt(i.date)) + '</span>' +
         '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
-        '<span class="tag">' + esc(i.tag) + '</span></a></li>';
+        tagFor(i) + '</a></li>';
     }).join('') || '<li class="empty">Nothing matches that yet.</li>';
-    document.getElementById('count').textContent = items.length + (items.length === 1 ? ' item' : ' items');
+    document.getElementById('count').textContent = items.length + (items.length === 1 ? ' page' : ' pages');
   }
   q.addEventListener('input', render);
   render();

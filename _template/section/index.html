@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SECTION TEMPLATE: copy to /<slug>/index.html, replace every {{…}}, add a type:"section" entry to /items.js. Pages inside it go in /<slug>/<page>/ with section:"<slug>". -->
+<title>{{TITLE}} · Nick DiGiorgio</title>
+<meta name="description" content="{{SUMMARY}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{SUMMARY}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ndigi-publish26.netlify.app/{{SLUG}}/">
+<meta property="og:image" content="https://ndigi-publish26.netlify.app/{{SLUG}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>Nick&nbsp;DiGiorgio&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <section class="section-head">
+    <div class="kicker">Section · {{TAG}}</div>
+    <h1>{{TITLE}}</h1>
+    <p>{{SUMMARY}}</p>
+  </section>
+
+  {{INTRO}}
+
+  <ul class="board" id="list"></ul>
+</main>
+
+<footer class="wrap foot">Nick DiGiorgio · Maker, educator, Fab Foundation</footer>
+
+<script src="/items.js"></script>
+<script>
+(function () {
+  var SECTION = "{{SLUG}}";
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
+  var pages = (window.PUBLISHED || []).filter(function (i) { return i.section === SECTION; });
+  // Pages with an "order" number come first, in that order; the rest follow newest-first.
+  pages.sort(function (a, b) {
+    if (a.order != null || b.order != null) return (a.order == null ? 1e9 : a.order) - (b.order == null ? 1e9 : b.order);
+    return a.date < b.date ? 1 : -1;
+  });
+  document.getElementById('list').innerHTML = pages.map(function (i, n) {
+    var left = i.order != null ? '<span class="ord">' + String(i.order).padStart(2, '0') + '</span>' : '<span class="d">' + esc(fmt(i.date)) + '</span>';
+    return '<li><a href="/' + esc(i.slug) + '/">' + left +
+      '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
+      '<span class="tag">' + esc(i.tag) + '</span></a></li>';
+  }).join('') || '<li class="empty">Pages for this section are coming soon.</li>';
+})();
+</script>
+</body>
+</html>
