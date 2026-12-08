@@ -1,6 +1,6 @@
 # Nick DiGiorgio · Published: how this site works
 
-This repo is **ndigi-code/publish26**, Nick DiGiorgio's personal publishing site: maker projects, experiments, tools, Institute material he owns, and notes. Netlify deploys `main` automatically on every push, with no build step. (Live address: add it here once Netlify is connected, then make `og:image` / `og:url` absolute in `_template/index.html`.)
+This repo is **ndigi-code/publish26**, Nick DiGiorgio's personal publishing site: maker projects, experiments, tools, Institute material he owns, and notes. Netlify deploys `main` automatically on every push, with no build step. Live at **https://ndigi-publish26.netlify.app**; the live URL for an item is `https://ndigi-publish26.netlify.app/<slug>/`.
 
 **School-facing work does not go here.** It goes to `hawken-fabplay/publish` (https://hawken-fabplay.netlify.app). If it's unclear which site something belongs on, ask Nick.
 
