@@ -45,19 +45,23 @@
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
+  // Entries with a "url" open that live app or site directly (new tab) instead of a page on this site.
+  function linkAttrs(i) {
+    return i.url ? 'href="' + esc(i.url) + '" target="_blank" rel="noopener" class="out"' : 'href="/' + esc(i.slug) + '/"';
+  }
   function thumb(i) {
-    if (i.thumb) return '<img class="th" src="/' + esc(i.slug) + '/' + esc(i.thumb) + '" alt="" loading="lazy" width="320" height="200">';
+    if (i.thumb) return '<img class="th" src="' + (i.thumb.charAt(0) === '/' ? esc(i.thumb) : '/' + esc(i.slug) + '/' + esc(i.thumb)) + '" alt="" loading="lazy" width="320" height="200">';
     return '<span class="th ph" aria-hidden="true"><span>' + esc(i.type === 'section' ? 'Section' : i.tag) + '</span></span>';
   }
   var pages = (window.PUBLISHED || []).filter(function (i) { return i.section === SECTION; });
   // Pages with an "order" number come first, in that order; the rest follow newest-first.
   pages.sort(function (a, b) {
     if (a.order != null || b.order != null) return (a.order == null ? 1e9 : a.order) - (b.order == null ? 1e9 : b.order);
-    return a.date < b.date ? 1 : -1;
+    return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
   });
   document.getElementById('list').innerHTML = pages.map(function (i, n) {
     var left = i.order != null ? '<span class="ord">' + String(i.order).padStart(2, '0') + '</span>' : '<span class="d">' + esc(fmt(i.date)) + '</span>';
-    return '<li><a href="/' + esc(i.slug) + '/">' + thumb(i) +
+    return '<li><a ' + linkAttrs(i) + '>' + thumb(i) +
       '<span>' + left + '<span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
       '<span class="tag">' + esc(i.tag) + '</span></a></li>';
   }).join('') || '<li class="empty">Pages for this section are coming soon.</li>';

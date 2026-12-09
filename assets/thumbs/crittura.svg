@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A clipboard checklist with a star">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#1f7a6a} .as{fill:none;stroke:#1f7a6a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} [fill="#1c2430"]{fill:#5a6780}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<rect class="f1 ln" x="106" y="30" width="108" height="146" rx="6"/>
+<rect class="f2 ln" x="136" y="22" width="48" height="18" rx="4"/>
+<rect class="f1 ln" x="120" y="58" width="14" height="14" rx="2"/><path class="as" d="M122 65 l4 4 l8 -10"/><line class="t" x1="144" y1="65" x2="198" y2="65"/>
+<rect class="f1 ln" x="120" y="86" width="14" height="14" rx="2"/><path class="as" d="M122 93 l4 4 l8 -10"/><line class="t" x1="144" y1="93" x2="190" y2="93"/>
+<rect class="f1 ln" x="120" y="114" width="14" height="14" rx="2"/><line class="t" x1="144" y1="121" x2="200" y2="121"/>
+<rect class="f1 ln" x="120" y="142" width="14" height="14" rx="2"/><line class="t" x1="144" y1="149" x2="182" y2="149"/>
+<path class="a ln" d="M240 52 l6 12 l13 2 l-9.5 9 l2.3 13 l-11.8 -6.2 l-11.8 6.2 l2.3 -13 l-9.5 -9 l13 -2z"/>
+</svg>

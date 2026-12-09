@@ -32,6 +32,15 @@ This repo is **ndigi-code/publish26**, Nick DiGiorgio's personal publishing site
 
 From a chat: build a designed page, not a transcript. Keep Nick's voice and facts, and leave out the back-and-forth.
 
+## Link-out entries
+
+A project that already lives somewhere else (its own Netlify app, a tool, an older site) can be listed without a page here. Give its `items.js` entry a `url`, and the card opens that address in a new tab, marked with ↗.
+
+- Thumbnail goes in `/assets/thumbs/<slug>.svg`, and the entry uses `thumb: "/assets/thumbs/<slug>.svg"` (a leading `/` means a path from the site root).
+- Link-outs can sit inside a section too (`section: "<section>"`), for example a version history where each version is its own live site.
+- If a project needs explanation, several links or screenshots, make it a normal page instead and put the live links on the page.
+- Don't link out to anything that should stay internal (faculty-only boards, rosters, schedules) without Nick's OK.
+
 ## Thumbnails
 
 Every item gets a hand-drawn thumbnail at `/<slug>/thumb.svg`, and `thumb: "thumb.svg"` in its `items.js` entry. Sections get one too, and so do pages inside a section (they show on the section's landing page).

@@ -8,8 +8,47 @@
     a page inside it:    { slug: "nerdy-derby/rules", section: "nerdy-derby", order: 1, title, summary, date, tag }
   Pages with a "section" are listed on that section's landing page, not on the home page.
   "order" is optional: numbered pages show in that order, the rest newest-first.
+
+  Link-out entries (a live app or site hosted elsewhere, no page here):
+    { slug: "how-big-is", url: "https://howbig.netlify.app/", thumb: "/assets/thumbs/how-big-is.svg", title, summary, date, tag }
+  The card opens the url in a new tab. Their thumbnails live in /assets/thumbs/<slug>.svg.
 */
 window.PUBLISHED = [
+  {
+    slug: "juliet-clinic",
+    url: "https://julietclinic.netlify.app/",
+    thumb: "/assets/thumbs/juliet-clinic.svg",
+    title: "Dr. Juliet's Marine Vet Clinic",
+    summary: "An interactive marine animal rescue for young learners: check vitals, read scans and X-rays, and treat your patients. Try the otter!",
+    date: "2026-12-09",
+    tag: "app"
+  },
+  {
+    slug: "crittura",
+    url: "https://crittura.netlify.app/",
+    thumb: "/assets/thumbs/crittura.svg",
+    title: "Crittura",
+    summary: "A prototype app for quick daily check-ins with students: notes, points, attendance and tardies, ready to recall for parent conferences.",
+    date: "2026-12-09",
+    tag: "app"
+  },
+  {
+    slug: "how-big-is",
+    url: "https://howbig.netlify.app/",
+    thumb: "/assets/thumbs/how-big-is.svg",
+    title: "How Big Is?",
+    summary: "Enter any measurement and see it to scale next to people, furniture, buildings, paper sizes and animals, in metric or imperial.",
+    date: "2026-12-09",
+    tag: "tool"
+  },
+  {
+    slug: "infinisquare",
+    thumb: "thumb.svg",
+    title: "InfiniSquare",
+    summary: "An infinite, purchasable grid where every square has a memorable food.animal.place address, about 19 million of them.",
+    date: "2026-12-09",
+    tag: "experiment"
+  },
   {
     slug: "icloud-album-gallery",
     thumb: "thumb.svg",

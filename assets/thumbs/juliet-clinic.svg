@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A fish with a medical cross and a heartbeat line">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#1f7a6a} .as{fill:none;stroke:#1f7a6a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} [fill="#1c2430"]{fill:#5a6780}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<path class="gl ln" d="M74 104 q44 -52 118 0 q-74 52 -118 0z"/>
+<path class="gl ln" d="M74 104 l-28 -22 v44z"/>
+<path class="ln" d="M150 76 q8 28 0 56"/><circle cx="168" cy="98" r="4" fill="#1c2430"/>
+<path class="d" d="M100 104 q16 -10 36 0"/>
+<rect class="a" x="226" y="34" width="14" height="42" rx="2"/><rect class="a" x="212" y="48" width="42" height="14" rx="2"/>
+<polyline class="as" points="40,162 96,162 108,146 120,176 134,138 146,162 280,162"/>
+</svg>

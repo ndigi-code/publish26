@@ -42,7 +42,7 @@
 <script src="/items.js"></script>
 <script>
 (function () {
-  var items = (window.PUBLISHED || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var items = (window.PUBLISHED || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   var list = document.getElementById('list');
   var q = document.getElementById('q');
   var tagBox = document.getElementById('tags');
@@ -63,8 +63,12 @@
   });
   if (tags.length < 3) tagBox.style.display = 'none';
 
+  // Entries with a "url" open that live app or site directly (new tab) instead of a page on this site.
+  function linkAttrs(i) {
+    return i.url ? 'href="' + esc(i.url) + '" target="_blank" rel="noopener" class="out"' : 'href="/' + esc(i.slug) + '/"';
+  }
   function thumb(i) {
-    if (i.thumb) return '<img class="th" src="/' + esc(i.slug) + '/' + esc(i.thumb) + '" alt="" loading="lazy" width="320" height="200">';
+    if (i.thumb) return '<img class="th" src="' + (i.thumb.charAt(0) === '/' ? esc(i.thumb) : '/' + esc(i.slug) + '/' + esc(i.thumb)) + '" alt="" loading="lazy" width="320" height="200">';
     return '<span class="th ph" aria-hidden="true"><span>' + esc(i.type === 'section' ? 'Section' : i.tag) + '</span></span>';
   }
   function tagFor(i) {
@@ -82,7 +86,7 @@
       return !term || (i.title + ' ' + i.summary).toLowerCase().indexOf(term) > -1;
     });
     list.innerHTML = shown.map(function (i) {
-      return '<li><a href="/' + esc(i.slug) + '/">' + thumb(i) +
+      return '<li><a ' + linkAttrs(i) + '>' + thumb(i) +
         '<span><span class="d">' + esc(fmt(i.date)) + '</span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
         tagFor(i) + '</a></li>';
     }).join('') || '<li class="empty">Nothing matches that yet.</li>';
