@@ -63,6 +63,10 @@
   });
   if (tags.length < 3) tagBox.style.display = 'none';
 
+  function thumb(i) {
+    if (i.thumb) return '<img class="th" src="/' + esc(i.slug) + '/' + esc(i.thumb) + '" alt="" loading="lazy" width="320" height="200">';
+    return '<span class="th ph" aria-hidden="true"><span>' + esc(i.type === 'section' ? 'Section' : i.tag) + '</span></span>';
+  }
   function tagFor(i) {
     if (i.type === 'section') {
       var n = items.filter(function (c) { return c.section === i.slug; }).length;
@@ -78,9 +82,8 @@
       return !term || (i.title + ' ' + i.summary).toLowerCase().indexOf(term) > -1;
     });
     list.innerHTML = shown.map(function (i) {
-      return '<li><a href="/' + esc(i.slug) + '/">' +
-        '<span class="d">' + esc(fmt(i.date)) + '</span>' +
-        '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
+      return '<li><a href="/' + esc(i.slug) + '/">' + thumb(i) +
+        '<span><span class="d">' + esc(fmt(i.date)) + '</span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
         tagFor(i) + '</a></li>';
     }).join('') || '<li class="empty">Nothing matches that yet.</li>';
     document.getElementById('count').textContent = items.length + (items.length === 1 ? ' page' : ' pages');

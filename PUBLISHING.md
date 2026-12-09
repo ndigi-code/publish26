@@ -16,6 +16,7 @@ This repo is **ndigi-code/publish26**, Nick DiGiorgio's personal publishing site
 /<slug>/index.html   one folder per published item (or section landing page)
 /<section>/<page>/   pages inside a section
 /<slug>/og.png       1200×630 share image
+/<slug>/thumb.svg    home-page thumbnail drawing (320×200)
 /404.html
 /netlify.toml
 ```
@@ -30,6 +31,15 @@ This repo is **ndigi-code/publish26**, Nick DiGiorgio's personal publishing site
 6. Commit as `Publish: <title>` and push to `main`.
 
 From a chat: build a designed page, not a transcript. Keep Nick's voice and facts, and leave out the back-and-forth.
+
+## Thumbnails
+
+Every item gets a hand-drawn thumbnail at `/<slug>/thumb.svg`, and `thumb: "thumb.svg"` in its `items.js` entry. Sections get one too, and so do pages inside a section (they show on the section's landing page).
+
+- **Style:** a simple blueprint line drawing of what the post is about (the object, the tool, the idea), not the title in text. Graph-paper background, dark ink lines, one or two shapes in the site's accent color, light isometric where it helps. No words, no photos, no people.
+- **Format:** an SVG with `viewBox="0 0 320 200"`, an `aria-label` describing the drawing, and its own `@media (prefers-color-scheme: dark)` block so it follows dark mode. Copy the `<defs>`/`<style>` header from an existing `thumb.svg` so all thumbnails match.
+- **Check it** at full size and at 112px wide (the phone size) in light and dark before pushing.
+- An item with no `thumb` shows a patterned placeholder with its tag, so nothing breaks if one is missing.
 
 ## Sections
 

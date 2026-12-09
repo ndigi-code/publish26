@@ -12,6 +12,7 @@
 window.PUBLISHED = [
   {
     slug: "house-3d-model",
+    thumb: "thumb.svg",
     title: "A 3D model of our house",
     summary: "Our house rebuilt from old floor plans, photos and aerial views: lift off the roof, walk the floors and move the sun.",
     date: "2026-12-08",
@@ -19,6 +20,7 @@ window.PUBLISHED = [
   },
   {
     slug: "chat-to-website",
+    thumb: "thumb.svg",
     title: "From chat to website in one sentence",
     summary: "How I set up Claude, GitHub and Netlify so that saying “publish this” puts a designed page online in about a minute.",
     date: "2026-12-08",

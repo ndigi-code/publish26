@@ -45,6 +45,10 @@
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
+  function thumb(i) {
+    if (i.thumb) return '<img class="th" src="/' + esc(i.slug) + '/' + esc(i.thumb) + '" alt="" loading="lazy" width="320" height="200">';
+    return '<span class="th ph" aria-hidden="true"><span>' + esc(i.type === 'section' ? 'Section' : i.tag) + '</span></span>';
+  }
   var pages = (window.PUBLISHED || []).filter(function (i) { return i.section === SECTION; });
   // Pages with an "order" number come first, in that order; the rest follow newest-first.
   pages.sort(function (a, b) {
@@ -53,8 +57,8 @@
   });
   document.getElementById('list').innerHTML = pages.map(function (i, n) {
     var left = i.order != null ? '<span class="ord">' + String(i.order).padStart(2, '0') + '</span>' : '<span class="d">' + esc(fmt(i.date)) + '</span>';
-    return '<li><a href="/' + esc(i.slug) + '/">' + left +
-      '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
+    return '<li><a href="/' + esc(i.slug) + '/">' + thumb(i) +
+      '<span>' + left + '<span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
       '<span class="tag">' + esc(i.tag) + '</span></a></li>';
   }).join('') || '<li class="empty">Pages for this section are coming soon.</li>';
 })();
