@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A browser window holding a neat grid of photo tiles, with a bookmark ribbon and a pointer clicking it">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#1f7a6a} .as{fill:none;stroke:#1f7a6a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} .a{fill:#5cc4ae} .as{stroke:#5cc4ae}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+<rect class="f1 ln" x="52" y="30" width="216" height="148" rx="8"/>
+<line class="ln" x1="52" y1="48" x2="268" y2="48"/>
+<circle class="ln" cx="64" cy="39" r="3"/><circle class="ln" cx="75" cy="39" r="3"/><circle class="ln" cx="86" cy="39" r="3"/>
+<line class="t" x1="64" y1="60" x2="120" y2="60"/>
+<rect class="gl ln" x="64" y="70" width="40" height="44" rx="3"/>
+<path class="ln" d="M69 109 L80 90 L88 101 L94 94 L99 109"/>
+<circle class="ln" cx="94" cy="80" r="3.5"/>
+<rect class="f2 ln" x="108" y="70" width="62" height="44" rx="3"/>
+<path class="ln" d="M113 109 L133 90 L145 101 L154 94 L165 109"/>
+<circle class="ln" cx="160" cy="80" r="3.5"/>
+<rect class="gl ln" x="174" y="70" width="82" height="44" rx="3"/>
+<path class="ln" d="M179 109 L207 90 L223 101 L236 94 L251 109"/>
+<circle class="ln" cx="246" cy="80" r="3.5"/>
+<rect class="f2 ln" x="64" y="120" width="70" height="46" rx="3"/>
+<path class="ln" d="M69 161 L92 141 L106 152 L116 145 L129 161"/>
+<circle class="ln" cx="124" cy="130" r="3.5"/>
+<rect class="a ln" x="138" y="120" width="46" height="46" rx="3"/>
+<rect class="gl ln" x="188" y="120" width="68" height="46" rx="3"/>
+<path class="ln" d="M193 161 L215 141 L229 152 L239 145 L251 161"/>
+<circle class="ln" cx="246" cy="130" r="3.5"/>
+<path class="a ln" d="M236 18 h22 v40 l-11 -9 l-11 9 z"/>
+<path class="f1 ln" d="M196 158 l0 28 l7 -7 l5 11 l5 -2 l-5 -11 l10 0 z"/>
+<path class="as" d="M188 150 l-6 -6 M196 146 v-8 M204 150 l6 -6"/>
+</svg>

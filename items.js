@@ -11,6 +11,14 @@
 */
 window.PUBLISHED = [
   {
+    slug: "icloud-album-gallery",
+    thumb: "thumb.svg",
+    title: "A one-click gallery for iCloud shared albums",
+    summary: "A bookmark that redraws any iCloud shared album as a clean, scrollable gallery grouped by date, with a full-screen viewer.",
+    date: "2026-12-09",
+    tag: "tool"
+  },
+  {
     slug: "house-3d-model",
     thumb: "thumb.svg",
     title: "A 3D model of our house",
