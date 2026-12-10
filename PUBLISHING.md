@@ -12,11 +12,11 @@ This repo is **ndigi-code/publish26**, Nick DiGiorgio's personal publishing site
 /assets/site.css     shared styles (accent: teal; the school site uses orange)
 /assets/favicon.svg
 /_template/          starting points for a page and a section (blocked from the live site)
-/_tools/og.js        share-image generator (blocked from the live site)
+/_tools/og.js        share-image generator in the site style (blocked from the live site)
 /<slug>/index.html   one folder per published item (or section landing page)
 /<section>/<page>/   pages inside a section
 /<slug>/og.png       1200×630 share image
-/<slug>/thumb.svg    home-page thumbnail drawing (320×200)
+/<slug>/thumb.jpg    16:9 card thumbnail
 /404.html
 /netlify.toml
 ```
@@ -36,19 +36,20 @@ From a chat: build a designed page, not a transcript. Keep Nick's voice and fact
 
 A project that already lives somewhere else (its own Netlify app, a tool, an older site) can be listed without a page here. Give its `items.js` entry a `url`, and the card opens that address in a new tab, marked with ↗.
 
-- Thumbnail goes in `/assets/thumbs/<slug>.svg`, and the entry uses `thumb: "/assets/thumbs/<slug>.svg"` (a leading `/` means a path from the site root).
+- Thumbnail goes in `/assets/thumbs/<slug>.jpg`, and the entry uses `thumb: "/assets/thumbs/<slug>.jpg"` (a leading `/` means a path from the site root).
 - Link-outs can sit inside a section too (`section: "<section>"`), for example a version history where each version is its own live site.
 - If a project needs explanation, several links or screenshots, make it a normal page instead and put the live links on the page.
 - Don't link out to anything that should stay internal (faculty-only boards, rosters, schedules) without Nick's OK.
 
 ## Thumbnails
 
-Every item gets a hand-drawn thumbnail at `/<slug>/thumb.svg`, and `thumb: "thumb.svg"` in its `items.js` entry. Sections get one too, and so do pages inside a section (they show on the section's landing page).
-
-- **Style:** a simple blueprint line drawing of what the post is about (the object, the tool, the idea), not the title in text. Graph-paper background, dark ink lines, one or two shapes in the site's accent color, light isometric where it helps. No words, no photos, no people.
-- **Format:** an SVG with `viewBox="0 0 320 200"`, an `aria-label` describing the drawing, and its own `@media (prefers-color-scheme: dark)` block so it follows dark mode. Copy the `<defs>`/`<style>` header from an existing `thumb.svg` so all thumbnails match.
-- **Check it** at full size and at 112px wide (the phone size) in light and dark before pushing.
-- An item with no `thumb` shows a patterned placeholder with its tag, so nothing breaks if one is missing.
+Every card has a 16:9 image thumbnail (about 960×540, JPG or PNG):
+- **A project with its own app or art:** use its real image: a screenshot of the app, its logo on white, or art from the project.
+- **A post or page here:** a crop of the page's own best visual (a screenshot of the 3D view, the demo, the diagram), with no browser chrome or captions.
+- Page items keep it at `/<slug>/thumb.jpg` (`thumb: "thumb.jpg"`); link-outs use `/assets/thumbs/<slug>.jpg` (`thumb: "/assets/thumbs/<slug>.jpg"`).
+- For a logo or small image that shouldn't be cropped, set it on a matching background yourself, or add `thumbFit: "contain"` to the entry.
+- No photos of students, and no people unless Nick says so.
+- A card with no `thumb` shows a plain placeholder with the title's first letter.
 
 ## Sections
 
@@ -70,8 +71,11 @@ The home page search still finds pages inside sections.
 
 ## House style
 
-- Blueprint / editorial: graph-paper background, departure-board listing, a few purposeful accent colors.
-- Fonts: **Instrument Serif** (display), **DM Sans** (body), **JetBrains Mono** (labels, dates, data).
+This site uses the **AI Projects Lab** look (it replaces digiorgio-ai.netlify.app):
+- White page, **Playfair Display** for headlines and card titles, **DM Sans** for everything else, labels small and uppercase with wide letter-spacing.
+- One accent: red `#E63329`. Black for buttons and rules. Green dot only for "Live" link-outs.
+- Home page: Nick's header (name, red "/ AI Projects Lab", roles on the right), then cards in groups (**Play**, **Projects**, **Experiments**, **Notes**), each group a hairline grid with a 16:9 thumbnail on every card. An entry's `group` picks its group.
+- Colors and fonts live as CSS variables in `assets/site.css`. No dark mode.
 - No build tools, no frameworks, no external `fetch()`. Data lives in the page or a local `.js` file.
 - Everything must work at phone width.
 

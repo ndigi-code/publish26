@@ -3,97 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nick DiGiorgio · Published</title>
-<meta name="description" content="Projects, experiments, tools and notes from Nick DiGiorgio.">
-<meta property="og:title" content="Nick DiGiorgio · Published">
-<meta property="og:description" content="Projects, experiments, tools and notes from Nick DiGiorgio.">
+<title>Nick DiGiorgio — AI Projects Lab</title>
+<meta name="description" content="Apps, tools, experiments and notes from Nick DiGiorgio, maker and educator.">
+<meta property="og:title" content="Nick DiGiorgio — AI Projects Lab">
+<meta property="og:description" content="Apps, tools, experiments and notes from Nick DiGiorgio, maker and educator.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ndigi-publish26.netlify.app/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>Nick&nbsp;DiGiorgio&nbsp;/&nbsp;Published</a>
-  <span class="meta" id="count"></span>
-</div></header>
-
 <main class="wrap">
-  <section class="mast">
-    <div class="kicker">Nick DiGiorgio · Maker · Educator</div>
-    <h1>Notes from <em>the</em> bench.</h1>
-    <p>Projects, experiments, tools and half-finished ideas, published as they happen.</p>
-  </section>
+  <header class="hero">
+    <div>
+      <h1>Nick DiGiorgio <em>/ AI Projects Lab</em></h1>
+      <div class="label">Maker · Educator · Builder</div>
+    </div>
+    <div class="who">Director of Makerspaces &amp; Media Lab<br>FabLab Education Guru · Fab Foundation<br>Chesterland, Ohio</div>
+  </header>
 
-  <div class="controls" role="search">
-    <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search">
-    <div id="tags" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-  </div>
-
-  <ul class="board" id="list"></ul>
+  <div id="groups"></div>
 </main>
 
-<footer class="wrap foot">Nick DiGiorgio · Maker, educator, Fab Foundation</footer>
+<footer class="wrap foot">Nick DiGiorgio · Maker, educator, builder · School projects live at <a href="https://hawken-fabplay.netlify.app/">FabPlay Published</a></footer>
 
 <script src="/items.js"></script>
 <script>
 (function () {
-  var items = (window.PUBLISHED || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  var list = document.getElementById('list');
-  var q = document.getElementById('q');
-  var tagBox = document.getElementById('tags');
-  var active = 'all';
+  // Groups show in this order; an entry's "group" picks one (default: Projects, or Notes for write-ups).
+  var ORDER = ['Play', 'Projects', 'Experiments', 'Notes'];
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
+  function when(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + p[0] : ''; }
+  function groupOf(i) { return i.group || (/^(process|notes|guide)$/.test(i.tag) ? 'Notes' : 'Projects'); }
 
-  var tags = ['all'];
-  items.forEach(function (i) { if (!i.section && i.tag && tags.indexOf(i.tag) < 0) tags.push(i.tag); });
-  tags.forEach(function (t) {
-    var b = document.createElement('button');
-    b.className = 'chip'; b.type = 'button'; b.textContent = t;
-    b.setAttribute('aria-pressed', t === active);
-    b.onclick = function () { active = t; [].forEach.call(tagBox.children, function (c) { c.setAttribute('aria-pressed', c.textContent === t); }); render(); };
-    tagBox.appendChild(b);
-  });
-  if (tags.length < 3) tagBox.style.display = 'none';
+  var all = window.PUBLISHED || [];
+  var items = all.filter(function (i) { return !i.section && !i.hidden; })
+    .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
 
-  // Entries with a "url" open that live app or site directly (new tab) instead of a page on this site.
-  function linkAttrs(i) {
-    return i.url ? 'href="' + esc(i.url) + '" target="_blank" rel="noopener" class="out"' : 'href="/' + esc(i.slug) + '/"';
-  }
   function thumb(i) {
-    if (i.thumb) return '<img class="th" src="' + (i.thumb.charAt(0) === '/' ? esc(i.thumb) : '/' + esc(i.slug) + '/' + esc(i.thumb)) + '" alt="" loading="lazy" width="320" height="200">';
-    return '<span class="th ph" aria-hidden="true"><span>' + esc(i.type === 'section' ? 'Section' : i.tag) + '</span></span>';
+    if (!i.thumb) return '<div class="card-thumb ph" aria-hidden="true"><span>' + esc(i.title.charAt(0)) + '</span></div>';
+    var src = i.thumb.charAt(0) === '/' ? i.thumb : '/' + i.slug + '/' + i.thumb;
+    return '<div class="card-thumb' + (i.thumbFit === 'contain' ? ' contain' : '') + '"><img src="' + esc(src) + '" alt="" loading="lazy" width="640" height="360"></div>';
   }
-  function tagFor(i) {
-    if (i.type === 'section') {
-      var n = items.filter(function (c) { return c.section === i.slug; }).length;
-      return '<span class="tag sec">Section · ' + n + '</span>';
-    }
-    return '<span class="tag">' + esc(i.tag) + '</span>';
+  function foot(i) {
+    var right;
+    if (i.type === 'section') right = '<span class="status">Section · ' + all.filter(function (c) { return c.section === i.slug; }).length + '</span>';
+    else if (i.url) right = '<span class="status live"><span class="dot"></span>Live</span>';
+    else right = '<span class="status">' + esc(when(i.date)) + '</span>';
+    return '<div class="card-foot"><span class="tag">' + esc(i.tag) + '</span>' + right + '</div>';
   }
-  function render() {
-    var term = q.value.trim().toLowerCase();
-    var shown = items.filter(function (i) {
-      if (i.section && !term) return false;           // section pages live on their section's landing page
-      if (active !== 'all' && i.tag !== active) return false;
-      return !term || (i.title + ' ' + i.summary).toLowerCase().indexOf(term) > -1;
-    });
-    list.innerHTML = shown.map(function (i) {
-      return '<li><a ' + linkAttrs(i) + '>' + thumb(i) +
-        '<span><span class="d">' + esc(fmt(i.date)) + '</span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
-        tagFor(i) + '</a></li>';
-    }).join('') || '<li class="empty">Nothing matches that yet.</li>';
-    document.getElementById('count').textContent = items.length + (items.length === 1 ? ' page' : ' pages');
+  function card(i) {
+    var href = i.url ? esc(i.url) + '" target="_blank" rel="noopener' : '/' + esc(i.slug) + '/';
+    return '<li><a class="card" href="' + href + '">' + thumb(i) +
+      '<div class="card-body"><div class="card-top"><span class="card-title">' + esc(i.title) + '</span><span class="card-arrow">' + (i.url ? '↗' : '→') + '</span></div>' +
+      '<p class="card-desc">' + esc(i.summary) + '</p>' + foot(i) + '</div></a></li>';
   }
-  q.addEventListener('input', render);
-  render();
+
+  var groups = {};
+  items.forEach(function (i) { var g = groupOf(i); (groups[g] = groups[g] || []).push(i); });
+  var names = ORDER.filter(function (g) { return groups[g]; }).concat(Object.keys(groups).filter(function (g) { return ORDER.indexOf(g) < 0; }));
+  document.getElementById('groups').innerHTML = names.map(function (g) {
+    var list = groups[g], cols = list.length === 2 || list.length === 4 ? ' two' : '';
+    return '<section><div class="group-head"><span class="label">' + esc(g) + '</span><span class="rule"></span></div>' +
+      '<ul class="cards' + cols + '">' + list.map(card).join('') + '</ul></section>';
+  }).join('') || '<p class="empty">Nothing published yet.</p>';
 })();
 </script>
 </body>
