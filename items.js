@@ -18,6 +18,15 @@
 */
 window.PUBLISHED = [
   {
+    slug: "juke-quest",
+    group: "Projects",
+    thumb: "thumb.jpg",
+    title: "J-uke Quest",
+    summary: "A music app for a kid who loves to sing and make noise: ukulele, guitar, piano, drum pad and voice, with finger pictures, glowing guides and a song coach.",
+    date: "2026-12-15",
+    tag: "app"
+  },
+  {
     slug: "hip-hop-scratch",
     group: "Projects",
     url: "https://scratch.mit.edu/projects/82797398/",

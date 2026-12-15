@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-uke Quest · Nick DiGiorgio — AI Projects Lab</title>
+<meta name="description" content="A music app for a kid who loves to sing and make noise: ukulele, guitar, piano, drum pad and voice, with finger pictures, glowing guides and a song coach.">
+<meta property="og:title" content="J-uke Quest">
+<meta property="og:description" content="A music app for a kid who loves to sing and make noise: ukulele, guitar, piano, drum pad and voice, with finger pictures, glowing guides and a song coach.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ndigi-publish26.netlify.app/juke-quest/">
+<meta property="og:image" content="https://ndigi-publish26.netlify.app/juke-quest/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">Nick DiGiorgio <em>/ AI Projects Lab</em></a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">Project</div>
+    <h1>J-uke Quest</h1>
+    <p class="dek">A music app for a kid who loves to sing and make noise: ukulele, guitar, piano, drum pad and voice, with finger pictures, glowing guides and a song coach.</p>
+    <div class="byline">December 15, 2026 · Nick DiGiorgio</div>
+
+    <figure><img src="home.jpg" alt="J-uke Quest front page: a greeting, today's three-step mission with a sticker streak, and cards for drum pad, ukulele, acoustic guitar and piano" width="1100" height="1100"><figcaption>The front page: today's mission up top, then four instruments to pick from.</figcaption></figure>
+
+<p>My kid loves to sing, make noise and make up songs, but doesn't have any formal music skills yet. J-uke Quest is the music app I built with Claude Code to close that gap: one iPad web app that starts with a ukulele and grew into drums, guitar, piano, singing and songwriting. Everything is built for a beginner's hands and eyes: big buttons, finger pictures instead of notation, and lights that show what to play next.</p>
+
+<div class="facts">
+  <div><b>Instruments</b><span>Ukulele, acoustic guitar, piano, drum pad, voice</span></div>
+  <div><b>Built for</b><span>iPad in Safari, added to the Home Screen</span></div>
+  <div><b>Under the hood</b><span>One HTML file, Web Audio, microphone pitch detection</span></div>
+  <div><b>Hosting</b><span>GitHub repo, auto-deployed by Netlify</span></div>
+</div>
+
+<h2>One instrument at a time</h2>
+<p>The ukulele is a five-step quest laid out on a drawing of the ukulele's neck, one fret per step: meet the strings and tune them with the microphone, learn C, Am, F and G from colour-coded finger diagrams, strum along with glowing beat boxes, play the wizard tune from tab, and finally write a song. Guitar and piano follow the same idea. Every note in a tune comes with a picture of exactly which finger goes where.</p>
+<figure><img src="guitar.jpg" alt="Guitar tab for Hedwig's Theme with the current note highlighted, and a fretboard showing ring finger on the thin e string, fret 3" width="1028" height="814"><figcaption>Guitar: six-line tab, plus a fretboard picture for the next note. "Ring finger (3) on the thin e string, fret 3."</figcaption></figure>
+
+<h2>Piano in four levels</h2>
+<p>Piano starts with the right hand alone in the middle-C position, then adds a stretch and a couple of black keys, then brings in the left hand one slow note at a time, and finally gives the left hand two notes at once. There are twelve songs in total, with Hedwig's Theme (the one tune she already knew) at every level. The next key glows with its finger number on it, and she can play along on a real piano while the microphone listens.</p>
+<figure><img src="piano.jpg" alt="Piano player: a two-row strip of notes for the right and left hands, a tip, and a keyboard with the next keys glowing pink and teal with finger numbers" width="1028" height="778"><figcaption>Level 3: right hand in pink, left hand in teal, finger numbers right on the keys.</figcaption></figure>
+
+<h2>The drum pad that didn't match</h2>
+<p>At home the instrument she plays the wizard tune on is an Alesis CompactKit 7 tabletop drum pad with letters taped to the pads. The notes didn't line up with the letters. The CompactKit 7 manual explained why: kit 017 is "Vibraphone", so the pads play notes, but the manual doesn't list which note each pad plays. It does give a voice number for every vibraphone note, though. So the app now has a <em>pad sound check</em>: it listens to each real pad through the microphone and flags any that don't match, and it shows a setup table. Set each pad to the voice for its letter, save it as User Kit 046, and the pads match the tape for good. Set the two foot pedals to G♯ and A♯ and she can play the whole tune.</p>
+<figure><img src="drums.jpg" alt="Setup table: each pad letter with its vibraphone voice number on a red LED-style display, plus numbered steps for KIT, VOICE and SAVE" width="970" height="765"><figcaption>The setup table, built from the voice list in the manual.</figcaption></figure>
+
+<h2>For a kid who'd rather sing</h2>
+<p><strong>Sing &amp; See</strong> draws your voice as a glowing line that rises as you sing higher. In the echo game the app sings one to four notes, you sing them back into a glowing target band, and you earn stars. It says "a little higher" or "a little lower" while you sing, and singing an octave lower still counts.</p>
+<figure><img src="sing.jpg" alt="A dark stage with a glowing purple-to-blue line rising and falling across note lines" width="970" height="341"><figcaption>Free sing: a "voice mountain", low then high then low.</figcaption></figure>
+<p><strong>Noise Studio</strong> records four looping layers over a beat (sing, clap, mouth sounds, anything) after a 4-beat count-in, with eight silly noise buttons on the side. You don't need any music skills to make something that sounds like a song.</p>
+<figure><img src="studio.jpg" alt="Four recording layers, each with a big coloured Record button, a waveform area, and Mute and Clear buttons" width="970" height="447"><figcaption>Noise Studio: four layers that loop over a beat.</figcaption></figure>
+
+<h2>Her words, made better</h2>
+<p>The songwriting section has a Song Coach that listens to her sing or say a song, tidies the rambling into a verse and chorus <em>in her own words</em>, and gives chords for whichever instrument she picks. A "Check my song" button then suggests small changes to the words, the tune and the chords. Each one is tagged <em>Easier</em> or <em>Better</em>, and each can be tried, played back, kept or undone. She's always the songwriter.</p>
+<figure><img src="ideas.jpg" alt="Song improvement ideas in three columns: Words with rhyme choices, Tune with smoothing and ending ideas, Chords with fewer chords and a home-chord ending" width="1028" height="1418"><figcaption>Song improvement ideas: words, tune and chords, each with Try it and Keep mine.</figcaption></figure>
+
+<h2>Keeping it small and daily</h2>
+<p>A <strong>Today's mission</strong> card gives three ten-minute tasks a day across voice and instruments, with a sticker for finishing and a two-week streak strip. A <strong>Read to me</strong> switch reads any text aloud, so there's less reading for a young musician.</p>
+
+<h2>How it was built</h2>
+<p>I built the whole thing in conversation with Claude Code: I described what she needed, sent photos (the taped drum pad) and the drum pad's PDF manual, and asked for changes as she used it. One part, the Song Coach, was handed to a background agent while the main session kept going. The app is a single HTML page with no build step. Sound comes from synthesized plucks, bells and piano tones made with Web Audio, and the microphone parts use autocorrelation pitch detection. It lives in a GitHub repo, and Netlify redeploys it on every push.</p>
+<div class="callout">The live app stays family-only. It saves her progress and songs on her iPad, so this page shows screenshots instead of a link.</div>
+  </article>
+</main>
+
+<footer class="wrap foot">Nick DiGiorgio · Maker, educator, builder · <a href="/">AI Projects Lab</a></footer>
+</body>
+</html>
