@@ -18,6 +18,16 @@
 */
 window.PUBLISHED = [
   {
+    slug: "hip-hop-scratch",
+    group: "Projects",
+    url: "https://scratch.mit.edu/projects/82797398/",
+    thumb: "/assets/thumbs/hip-hop-scratch.jpg",
+    title: "Hip Hop + Scratch",
+    summary: "A Scratch project mixing hip hop beats, costumes and motion, made with the Progressive Arts Alliance at Hawken School.",
+    date: "2026-12-15",
+    tag: "scratch"
+  },
+  {
     slug: "juliet-clinic",
     group: "Play",
     url: "https://julietclinic.netlify.app/",
