@@ -33,6 +33,7 @@
     <figure><img src="home.jpg" alt="J-uke Quest front page: a greeting, today's three-step mission with a sticker streak, and cards for drum pad, ukulele, acoustic guitar and piano" width="1100" height="1100"><figcaption>The front page: today's mission up top, then four instruments to pick from.</figcaption></figure>
 
 <p>My kid loves to sing, make noise and make up songs, but doesn't have any formal music skills yet. J-uke Quest is the music app I built with Claude Code to close that gap: one iPad web app that starts with a ukulele and grew into drums, guitar, piano, singing and songwriting. Everything is built for a beginner's hands and eyes: big buttons, finger pictures instead of notation, and lights that show what to play next.</p>
+<div class="btns"><a class="btn" href="https://j-uke.netlify.app/" target="_blank" rel="noopener">Try the live app ↗</a></div>
 
 <div class="facts">
   <div><b>Instruments</b><span>Ukulele, acoustic guitar, piano, drum pad, voice</span></div>
@@ -68,7 +69,8 @@
 
 <h2>How it was built</h2>
 <p>I built the whole thing in conversation with Claude Code: I described what she needed, sent photos (the taped drum pad) and the drum pad's PDF manual, and asked for changes as she used it. One part, the Song Coach, was handed to a background agent while the main session kept going. The app is a single HTML page with no build step. Sound comes from synthesized plucks, bells and piano tones made with Web Audio, and the microphone parts use autocorrelation pitch detection. It lives in a GitHub repo, and Netlify redeploys it on every push.</p>
-<div class="callout">The live app stays family-only. It saves her progress and songs on her iPad, so this page shows screenshots instead of a link.</div>
+<div class="callout">Try it at <a href="https://j-uke.netlify.app/" target="_blank" rel="noopener">j-uke.netlify.app</a>. It works best in Safari on an iPad. Allow the microphone for the tuner, Sing &amp; See and Noise Studio. Progress and songs are saved only in your own browser.</div>
+<div class="btns"><a class="btn" href="https://j-uke.netlify.app/" target="_blank" rel="noopener">Try the live app ↗</a></div>
   </article>
 </main>
 
